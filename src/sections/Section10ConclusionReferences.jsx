@@ -13,12 +13,12 @@ export default function Section10ConclusionReferences({ onRestart, onDownloadPdf
       text: 'Operating expenses (+22.88%), exploration (+53.36%), and lower finance income (-33.53%) reduced PBT by 7.23%, but the PKR 50.76B Super Tax reversal (Note 35.1) drove a +42.65% surge in Net Profit to PKR 242.37B.',
     },
     {
-      title: '3. Fortress Solvency & Strong Cash Flow',
-      text: 'Total Assets reached PKR 1,852.83B (+11.98%), funded 82.01% by equity with zero bank borrowings. Operating cash flow nearly quadrupled to PKR 160.55B.',
+      title: '3. Equity Solvency & Zero Bank Debt',
+      text: 'Total Assets reached PKR 1,852.83B (+11.98%), funded 82.01% by equity. Total Liabilities (PKR 333.28B, 17.99% of assets) comprise payables, deferred tax, decommissioning, employee benefits, and PKR 2.02B leases—with PKR 0 bank borrowings.',
     },
     {
       title: '4. Primary Risk: Circular Debt Lockup',
-      text: 'Trade debts stand at PKR 594.85B (PKR 508.17B overdue from SNGPL/SSGCL), keeping DSO elevated at 483.4 days despite improvement from 558.3 days.',
+      text: 'As at 30 June 2026, Trade Debts stood at PKR 594.85B (PKR 508.17B overdue from SNGPL/SSGCL, Note 21.1), keeping ending DSO elevated at 483.4 days (improved from 558.3 days in FY2025).',
     },
   ];
 

@@ -88,7 +88,7 @@ export default function Section06ChangesInEquity() {
           <div className="p-4 bg-porcelain border-t border-border-subtle text-xs text-ink-primary">
             <strong>Key Insight:</strong> Retained earnings grew <strong>+13.37%</strong> (PKR{' '}
             {formatBillion(unapp.fy2025)} → PKR {formatBillion(unapp.fy2026)}), representing{' '}
-            <strong>94.85%</strong> of Total Equity (PKR 1,519.55B).
+            <strong>94.85%</strong> of Total Shareholders&apos; Equity (PKR 1,348.24B → PKR 1,519.55B, +12.71%).
           </div>
         </div>
 

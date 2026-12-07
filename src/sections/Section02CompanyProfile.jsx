@@ -140,7 +140,7 @@ export default function Section02CompanyProfile() {
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
               <div className="sm:col-span-7 space-y-2.5">
                 <p className="text-sm text-ink-primary leading-relaxed">
-                  Total workforce stood at <strong>9,864</strong> employees at 30 June 2026 (vs <strong>10,303</strong> at 30 June 2025; average <strong>10,084</strong>).
+                  Total workforce stood at <strong>9,864</strong> employees at 30 June 2026 (<strong>-4.26%</strong> vs <strong>10,303</strong> at 30 June 2025; average <strong>10,084</strong>).
                 </p>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="bg-sage-light border border-border-subtle rounded-lg p-2.5">

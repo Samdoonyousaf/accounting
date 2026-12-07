@@ -134,7 +134,7 @@ export default function Section03ProfitabilityComparison() {
               PKR {formatBillion(pbt.fy2025)} → PKR {formatBillion(pbt.fy2026)}
             </p>
             <p className="text-xs text-ink-primary mt-1.5 leading-relaxed">
-              Finance &amp; other income dropped 33.53% (PKR 81.82B → PKR 54.39B) alongside higher operating and exploration costs, lowering PBT by PKR 20.18B despite stronger gross profit.
+              Finance &amp; other income dropped 33.53% (PKR 81.82B → PKR 54.39B) alongside higher operating and exploration costs, lowering PBT to PKR 259.13B (after PKR 0.02B IFRIC 21 final taxes; PKR 259.15B before final taxes).
             </p>
           </div>
 
@@ -146,8 +146,8 @@ export default function Section03ProfitabilityComparison() {
               PKR {formatBillion(pat.fy2025)} → PKR {formatBillion(pat.fy2026)}
             </p>
             <p className="text-xs text-sage mt-1.5 leading-relaxed">
-              Taxation fell 84.68% (PKR 109.41B → PKR 16.76B), primarily driven by the{' '}
-              <strong className="text-amber-light">PKR 50.76 Billion Super Tax reversal</strong> (AR2026 Note 35.1), lifting net profit margin from 42.35% to 53.96%.
+              Following the Federal Constitutional Court decision capping Super Tax under PCA / Fifth Schedule limits, OGDCL recognized a{' '}
+              <strong className="text-amber-light">PKR 50.76 Billion prior-year Super Tax reversal</strong> (Note 35.1), cutting Taxation by 84.68% (PKR 109.41B → PKR 16.76B) and lifting net margin from 42.35% to 53.96%.
             </p>
           </div>
         </div>

@@ -88,6 +88,7 @@ export default function Section05IncomeStatement() {
                 const isHighlight = [
                   'Revenue from Contracts (Net Sales)',
                   'Gross Profit',
+                  'Profit Before Income Tax & Final Taxes',
                   'Profit Before Income Tax (PBT)',
                   'Profit for the Year (PAT)',
                 ].includes(row.name);

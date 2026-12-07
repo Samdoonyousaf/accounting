@@ -92,14 +92,14 @@ export default function Section04BalanceSheet() {
           <p className="font-cinzel text-2xl font-bold text-midnight mt-1">
             PKR {formatBillion(totalLiabilities.fy2026)}
           </p>
-          <p className="font-mono text-xs text-ink-secondary mt-0.5">17.99% of Total Assets</p>
+          <p className="font-mono text-xs text-ink-secondary mt-0.5">17.99% of Assets • PKR 0 Bank Debt</p>
         </div>
         <div className="bg-white border border-border-subtle rounded-xl p-4 shadow-subtle">
-          <p className="font-mono text-[11px] text-ink-secondary uppercase">Trade Debts (FY26)</p>
+          <p className="font-mono text-[11px] text-ink-secondary uppercase">Trade Debts (30 Jun 2026)</p>
           <p className="font-cinzel text-2xl font-bold text-midnight mt-1">
             PKR {formatBillion(tradeDebts.fy2026)}
           </p>
-          <p className="font-mono text-xs text-amber-dark mt-0.5">Circular Debt Exposure</p>
+          <p className="font-mono text-xs text-amber-dark mt-0.5">PKR 508.17B Overdue (Note 21.1)</p>
         </div>
       </div>
 

@@ -342,6 +342,7 @@ export const calculateHorizontalAnalysis = () => {
     { category: "Income Statement", name: "Finance Cost", fy2025: 5806270, fy2026: 5100614, polarity: "cost" },
     { category: "Income Statement", name: "Workers' Profit Participation Fund", fy2025: 14700782, fy2026: 13639816, polarity: "cost" },
     { category: "Income Statement", name: "Share of Profit in Associates (Net)", fy2025: 12674658, fy2026: 16591713, polarity: "positive_good" },
+    { category: "Income Statement", name: "Profit Before Income Tax & Final Taxes", fy2025: 279313761, fy2026: 259154738, polarity: "positive_good" },
     { category: "Income Statement", name: "Final Taxes - Levies (IFRIC 21)", fy2025: 0, fy2026: 21634, polarity: "cost" },
     { category: "Income Statement", name: "Profit Before Income Tax (PBT)", fy2025: 279313761, fy2026: 259133104, polarity: "positive_good" },
     { category: "Income Statement", name: "Taxation Expense", fy2025: 109411247, fy2026: 16761223, polarity: "cost" },
