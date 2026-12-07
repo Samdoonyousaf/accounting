@@ -19,7 +19,7 @@ export default function Section06ChangesInEquity() {
   const cashFlowItems = [
     { label: 'Operating Cash Flow (OCF)', fy25: cashFlowSummary.fy2025.operatingCashFlow, fy26: cashFlowSummary.fy2026.operatingCashFlow },
     { label: 'Investing Cash Flow', fy25: cashFlowSummary.fy2025.investingCashFlow, fy26: cashFlowSummary.fy2026.investingCashFlow },
-    { label: 'Financing Cash Flow (Dividends)', fy25: cashFlowSummary.fy2025.financingCashFlow, fy26: cashFlowSummary.fy2026.financingCashFlow },
+    { label: 'Net Cash from Financing Activities', fy25: cashFlowSummary.fy2025.financingCashFlow, fy26: cashFlowSummary.fy2026.financingCashFlow },
     { label: 'Closing Cash & Cash Equivalents', fy25: cashFlowSummary.fy2025.closingCashEquivalents, fy26: cashFlowSummary.fy2026.closingCashEquivalents, isTotal: true },
   ];
 
@@ -129,9 +129,8 @@ export default function Section06ChangesInEquity() {
               <strong className="text-petrol">PKR 160.55B</strong> due to improved gas/oil collections.
             </p>
             <p>
-              <strong>Investing &amp; Capex:</strong> Capital expenditure of{' '}
-              <strong>PKR 108.20B</strong> was largely offset by{' '}
-              <strong>PKR 144.92B</strong> in interest received.
+              <strong>Dividends &amp; Financing Outflow:</strong> SOCIE recognizes{' '}
+              <strong>PKR 68.81B</strong> (Rs 16.00/sh) in declared dividends, while Net Cash from Financing Activities (<strong>PKR -70.02B</strong>) reflects actual cash dividends paid plus lease repayments.
             </p>
           </div>
         </div>

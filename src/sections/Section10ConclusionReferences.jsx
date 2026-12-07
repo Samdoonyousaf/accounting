@@ -18,7 +18,7 @@ export default function Section10ConclusionReferences({ onRestart, onDownloadPdf
     },
     {
       title: '4. Primary Risk: Circular Debt Lockup',
-      text: 'As at 30 June 2026, Trade Debts stood at PKR 594.85B (PKR 508.17B overdue from SNGPL/SSGCL, Note 21.1), keeping ending DSO elevated at 483.4 days (improved from 558.3 days in FY2025).',
+      text: 'As at 30 June 2026, Trade Debts stood at PKR 594.85B (PKR 508.17B overdue from SNGPL/SSGCL, Note 21.1), keeping ending trade-debt days (DSO proxy) elevated at 483.4 days (improved from 558.3 days in FY2025).',
     },
   ];
 

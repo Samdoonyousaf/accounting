@@ -26,7 +26,7 @@ Designed in the **Midnight Teal — Porcelain — Sage** visual identity, featur
 5. **The Performance Engine (Income Statement):** Operating PBT contraction (−7.22%) vs. PAT surge (+42.65%), the **PKR 50.76 Billion Super Tax Reversal** (Note 35.1 / FCC Landmark Ruling), and step-by-step Revenue-to-PAT waterfall conversion bridge.
 6. **The Evolution of Shareholders' Equity:** Equity progression bridge from PKR 1,348.24B to PKR 1,519.55B, quarterly dividend stream (Rs 16.00/share; PKR 68.81B total), and self-funded capex policy.
 7. **Horizontal Analysis:** Programmatic YoY line-by-line comparative table with sorting and filtering across statements.
-8. **Vertical / Common-Size Analysis:** Proportional asset allocation (Base = Total Assets) and revenue conversion efficiency (Base = Gross Revenue) with structural shift badges.
+8. **Vertical / Common-Size Analysis:** Proportional asset allocation (Base = Total Assets) and revenue conversion efficiency (Base = Net Revenue) with structural shift badges.
 9. **Empirical Findings & Insights:** 3 strategic pillar cards, 12 categorized financial ratios (Profitability, Liquidity, Solvency, Turnover), and Pakistan energy sector Circular Debt deep-dive (PKR 508.17B overdue; DSO 483.4 days; SECP IFRS 9 ECL deferral).
 10. **Conclusion & Authoritative References:** 5 executive findings, strategic strengths vs. structural risks, statutory citations, and full-width industrial landscape panorama.
 

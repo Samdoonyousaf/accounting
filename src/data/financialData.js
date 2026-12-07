@@ -538,7 +538,6 @@ export const calculateFinancialRatios = () => {
       fy2025: Number(((gp25 / rev25) * 100).toFixed(2)), // 57.73%
       fy2026: Number(((gp26 / rev26) * 100).toFixed(2)), // 54.94%
       unit: "%",
-      benchmark: "> 50%",
       interpretation: "Compressed by 2.79 percentage points as field operating expenses rose +22.88% YoY (higher staff/pension costs & amortization).",
       source: "Consolidated P&L (AR2026 p. 310)",
     },
@@ -549,7 +548,6 @@ export const calculateFinancialRatios = () => {
       fy2025: Number(((pat25 / rev25) * 100).toFixed(2)), // 42.35%
       fy2026: Number(((pat26 / rev26) * 100).toFixed(2)), // 53.96%
       unit: "%",
-      benchmark: "> 35%",
       interpretation: "Expanded by +11.61 percentage points to 53.96%, propelled by the Rs 50.76B prior-year Super Tax reversal despite a −7.23% PBT decline.",
       source: "Consolidated P&L & Note 35.1 (pp. 310, 370)",
     },
@@ -560,7 +558,6 @@ export const calculateFinancialRatios = () => {
       fy2025: Number(((tax25 / pbt25) * 100).toFixed(2)), // 39.17%
       fy2026: Number(((tax26 / pbt26) * 100).toFixed(2)), // 6.47%
       unit: "%",
-      benchmark: "Statutory ~50.25%",
       interpretation: "Collapsed from 39.17% to 6.47% after the Federal Constitutional Court capped Super Tax under PCA / Fifth Schedule limits (excl. reversal, current tax was 27.24% of PBT).",
       source: "Note 35 & 35.2 (AR2026 pp. 370–371)",
     },
@@ -571,7 +568,6 @@ export const calculateFinancialRatios = () => {
       fy2025: Number(((pat25 / avgAssets25) * 100).toFixed(2)), // 10.43%
       fy2026: Number(((pat26 / avgAssets26) * 100).toFixed(2)), // 13.82%
       unit: "%",
-      benchmark: "> 8%",
       interpretation: "Improved from 10.43% to 13.82% using audited opening/closing asset averages (FY24 assets Rs 1,604.25B; FY25 Rs 1,654.61B; FY26 Rs 1,852.83B).",
       source: "AR2025 p. 265 & AR2026 pp. 309–310",
     },
@@ -582,7 +578,6 @@ export const calculateFinancialRatios = () => {
       fy2025: Number(((pat25 / avgEquity25) * 100).toFixed(2)), // 13.08%
       fy2026: Number(((pat26 / avgEquity26) * 100).toFixed(2)), // 16.90%
       unit: "%",
-      benchmark: "> 12%",
       interpretation: "Rose from 13.08% to 16.90% (consistent with AR2026 DuPont Analysis p. 83: 17% vs 13%), driven by net earnings accretion.",
       source: "AR2026 pp. 83, 308, 310 & 312",
     },
@@ -593,7 +588,6 @@ export const calculateFinancialRatios = () => {
       fy2025: Number((ca25 / cl25).toFixed(2)), // 8.97x
       fy2026: Number((ca26 / cl26).toFixed(2)), // 8.03x
       unit: "x",
-      benchmark: "> 1.5x",
       interpretation: "Remains exceptionally elevated at 8.03x (vs 8.97x in FY25), though 48.29% of current assets is locked in trade debts.",
       source: "Consolidated Balance Sheet (pp. 308–309)",
     },
@@ -604,7 +598,6 @@ export const calculateFinancialRatios = () => {
       fy2025: Number(((ca25 - inv25) / cl25).toFixed(2)), // 8.72x
       fy2026: Number(((ca26 - inv26) / cl26).toFixed(2)), // 7.85x
       unit: "x",
-      benchmark: "> 1.0x",
       interpretation: "Stands at 7.85x (vs 8.72x), reflecting negligible inventory dependence for an upstream producer.",
       source: "Consolidated Balance Sheet (pp. 308–309)",
     },
@@ -615,7 +608,6 @@ export const calculateFinancialRatios = () => {
       fy2025: Number((liquidAssets25 / cl25).toFixed(2)), // 1.64x
       fy2026: Number((liquidAssets26 / cl26).toFixed(2)), // 2.16x
       unit: "x",
-      benchmark: "> 0.5x",
       interpretation: "Strengthened from 1.64x to 2.16x, backed by Rs 332.07B in cash, bank TDRs (Rs 228.98B), and NIT/mutual funds (Rs 40.94B).",
       source: "Notes 26 & 27 (AR2026 p. 364)",
     },
@@ -626,7 +618,6 @@ export const calculateFinancialRatios = () => {
       fy2025: Number(((interestBearingDebt25 / equity25) * 100).toFixed(2)), // 0.23%
       fy2026: Number(((interestBearingDebt26 / equity26) * 100).toFixed(2)), // 0.13%
       unit: "%",
-      benchmark: "< 40%",
       interpretation: "Virtually zero (0.13% in FY26 vs 0.23% in FY25). OGDCL carries zero bank borrowings; only Rs 2.02B Waziristan joint-operation facility lease remains.",
       source: "Note 9 (AR2026 p. 338)",
     },
@@ -637,19 +628,17 @@ export const calculateFinancialRatios = () => {
       fy2025: Number(((liab25 / equity25) * 100).toFixed(2)), // 22.72%
       fy2026: Number(((liab26 / equity26) * 100).toFixed(2)), // 21.93%
       unit: "%",
-      benchmark: "< 60%",
       interpretation: "Conservative at 21.93% (vs 22.72%), driven by non-debt obligations: deferred tax (Rs 73.01B), decommissioning (Rs 60.72B), and payables (Rs 150.89B).",
       source: "Consolidated Balance Sheet (p. 308)",
     },
     {
       group: "Operating & Collection Ratios",
-      name: "Days Sales Outstanding (DSO)",
-      formula: "(Ending Trade Debts ÷ Net Revenue) × 365",
+      name: "Ending Trade-Debt Days (DSO Proxy)",
+      formula: "(Closing Trade Debts ÷ Net Revenue) × 365",
       fy2025: Number(((tradeDebts25 / rev25) * 365).toFixed(1)), // 558.3 days
       fy2026: Number(((tradeDebts26 / rev26) * 365).toFixed(1)), // 483.4 days
       unit: "days",
-      benchmark: "< 60 days",
-      interpretation: "Improved by 74.9 days yet remains severely stretched at 483.4 days (~16.1 months) due to circular debt arrears from SNGPL & SSGCL.",
+      interpretation: "Calculated using closing trade debts divided by net revenue × 365 (rather than average receivables). Improved by 74.9 days yet remains elevated at 483.4 days due to SNGPL & SSGCL circular debt arrears.",
       source: "Note 21 & P&L (pp. 310, 359)",
     },
     {
@@ -659,7 +648,6 @@ export const calculateFinancialRatios = () => {
       fy2025: Number((rev25 / avgAssets25).toFixed(2)), // 0.25x
       fy2026: Number((rev26 / avgAssets26).toFixed(2)), // 0.26x
       unit: "x",
-      benchmark: "> 0.3x",
       interpretation: "Edged up from 0.25x to 0.26x (exact match to AR2026 DuPont Analysis p. 83: 25% to 26%), reflecting capital-intensive reserves and receivable lockup.",
       source: "AR2025 p. 265 & AR2026 pp. 83, 309–310",
     }

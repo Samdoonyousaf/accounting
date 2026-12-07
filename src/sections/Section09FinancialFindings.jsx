@@ -21,7 +21,7 @@ const ESSENTIAL_RATIO_NAMES = [
   'Return on Equity (ROE)',
   'Current Ratio',
   'Total Liabilities to Equity',
-  'Days Sales Outstanding (DSO)',
+  'Ending Trade-Debt Days (DSO Proxy)',
 ];
 
 export default function Section09FinancialFindings() {

@@ -92,42 +92,30 @@ export default function Section02CompanyProfile() {
               <h3>3. Competitors &amp; Sector Context</h3>
             </div>
             <p className="text-sm text-ink-primary leading-relaxed mb-3">
-              Domestic E&amp;P peers include <strong>PPL</strong>, <strong>POL</strong>, and associate <strong>Mari Energies Limited (MEL)</strong> (20% OGDCL stake).
+              OGDCL leads Pakistan&apos;s upstream E&amp;P sector (51% national oil output, 28% gas output) alongside three key domestic peers &amp; joint-venture partners:
             </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs border-collapse">
-                <thead>
-                  <tr className="border-b border-border-subtle text-left font-mono text-[11px] text-ink-secondary">
-                    <th className="py-1.5 pr-2">Entity</th>
-                    <th className="py-1.5 px-2 text-right">Revenue (PKR B)</th>
-                    <th className="py-1.5 px-2 text-right">PAT (PKR B)</th>
-                    <th className="py-1.5 pl-2 text-right">Source Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border-subtle">
-                  {competitorBenchmark.map((c, idx) => (
-                    <tr key={c.company} className={idx === 0 ? 'bg-sage-light font-semibold text-midnight' : ''}>
-                      <td className="py-1.5 pr-2">{c.company}</td>
-                      <td className="py-1.5 px-2 text-right font-mono">
-                        {c.revenueFY26 !== null ? c.revenueFY26.toFixed(2) : 'N/A'}
-                      </td>
-                      <td className="py-1.5 px-2 text-right font-mono">
-                        {c.patFY26 !== null ? c.patFY26.toFixed(2) : 'N/A'}
-                      </td>
-                      <td className="py-1.5 pl-2 text-right text-[11px] text-ink-secondary">
-                        {idx === 0
-                          ? 'Target (Net)'
-                          : c.revenueFY26 !== null
-                          ? 'Associate (Note 15.1)'
-                          : 'Peer (Not in AR)'}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="space-y-2 text-xs">
+              <div className="bg-sage-light border border-border-subtle rounded-lg p-2.5">
+                <p className="font-semibold text-midnight">Mari Energies Limited (MEL) — Associate (20% OGDCL Stake)</p>
+                <p className="text-ink-secondary mt-0.5">
+                  Audited associate (Note 15.1): Gross Revenue PKR 218.01B, PAT PKR 86.88B; contributed PKR 17.38B profit share to OGDCL in FY2026.
+                </p>
+              </div>
+              <div className="bg-porcelain border border-border-subtle rounded-lg p-2.5">
+                <p className="font-semibold text-midnight">Pakistan Petroleum Limited (PPL) — SOE Peer &amp; JV Partner</p>
+                <p className="text-ink-secondary mt-0.5">
+                  State-owned E&amp;P peer and JV partner across Adhi, Tal, Nashpa, PIOL (Abu Dhabi), and PMPL (Reko Diq).
+                </p>
+              </div>
+              <div className="bg-porcelain border border-border-subtle rounded-lg p-2.5">
+                <p className="font-semibold text-midnight">Pakistan Oilfields Limited (POL) — Private Peer &amp; JV Partner</p>
+                <p className="text-ink-secondary mt-0.5">
+                  Private-sector E&amp;P peer and JV operator in Pindori D&amp;PL and Saruna West (Note 48).
+                </p>
+              </div>
             </div>
           </div>
-          <SourceReference citation="AR2026 Note 15.1 (p. 354); PPL/POL financials not disclosed in OGDCL AR" className="mt-3" />
+          <SourceReference citation="AR2026 Note 15.1 (p. 354) & Note 48 (pp. 396–398)" className="mt-3" />
         </div>
 
         {/* 4. Workforce & Human Capital */}
