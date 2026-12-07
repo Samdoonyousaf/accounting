@@ -1,119 +1,133 @@
 import React from 'react';
 import { IMAGES } from '../data/images';
-import { ArrowRight, Building2, TrendingUp, ShieldCheck, ChevronRight } from 'lucide-react';
+import { RAW_FINANCIAL_DATA, formatBillion } from '../data/financialData';
+import { ArrowRight } from 'lucide-react';
+import SourceReference from '../components/SourceReference';
 
 export default function Section01Cover({ onExplore }) {
+  const getPnl = (id) => RAW_FINANCIAL_DATA.incomeStatement.find((i) => i.id === id);
+  const netRevenue26 = getPnl('rev')?.fy2026;
+  const pat26 = getPnl('pat')?.fy2026;
+  const totalAssets26 = RAW_FINANCIAL_DATA.balanceSheet.totalAssets.fy2026;
+
   return (
-    <section className="relative min-h-[calc(100vh-140px)] flex flex-col justify-between bg-midnight text-porcelain overflow-hidden rounded-2xl mx-4 sm:mx-6 md:mx-10 border border-border-subtle/20 shadow-2xl">
-      
-      {/* Background Twilight Drilling Rig Photography with Smooth Multi-stop Midnight Mask */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <img
-          src={IMAGES.drillingRigTwilight}
-          alt="OGDCL Twilight Drilling Operations"
-          className="w-full h-full object-cover object-right md:object-center filter brightness-90 contrast-110"
-        />
-        {/* Seamless multi-stop gradient mask to eliminate any visible blend seam */}
-        <div 
-          className="absolute inset-0 md:w-[75%]"
-          style={{
-            background: 'linear-gradient(to right, rgba(35, 52, 73, 0.98) 0%, rgba(35, 52, 73, 0.92) 50%, rgba(35, 52, 73, 0.5) 80%, transparent 100%)'
-          }} 
-        />
-        <div 
-          className="absolute inset-0"
-          style={{
-            background: 'linear-gradient(to top, rgba(23, 35, 50, 0.95) 0%, transparent 40%, rgba(35, 52, 73, 0.6) 100%)'
-          }} 
-        />
-      </div>
+    <section className="max-w-7xl mx-auto px-6 md:px-10 py-6">
+      <div className="bg-olive text-cream rounded-2xl overflow-hidden border border-olive-dark grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Editorial Column */}
+        <div className="lg:col-span-7 p-8 md:p-12 flex flex-col justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-beige pb-4 border-b border-olive-muted/40">
+              <span className="bg-cream text-olive font-bold px-2.5 py-0.5 rounded">
+                FY2025 – FY2026
+              </span>
+              <span>PSX: OGDC • LSE: OGDC (GDS)</span>
+            </div>
 
-      {/* Main Editorial Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-12 py-8 md:py-10 flex-1 flex flex-col justify-between">
-        
-        {/* Top Publication Folio */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-midnight-light/40 pb-4 text-xs font-mono text-sage">
-          <div className="flex items-center gap-3">
-            <span className="uppercase tracking-widest text-white font-bold bg-midnight-dark px-3 py-1 rounded border border-midnight-light/50 flex items-center gap-1.5 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-petrol animate-pulse" />
-              Institutional Financial Research
-            </span>
-            <span className="text-sage-dark hidden sm:inline">PSX: OGDC • LSE: OGDC (GDS)</span>
-          </div>
-          <div className="flex items-center gap-3 text-[11px] text-sage-dark">
-            <span className="text-sage">ANNUAL REVIEW FY2025–FY2026</span>
-            <span>•</span>
-            <span>AUDITED CONSOLIDATED STATEMENTS (AR2026 pp. 308–313)</span>
-          </div>
-        </div>
-
-        {/* Center Editorial Headline */}
-        <div className="my-auto py-8 md:py-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-midnight-light/40 text-sage-light text-xs font-mono font-medium tracking-wider uppercase border border-midnight-light/60">
-            <Building2 className="w-3.5 h-3.5 text-amber" />
-            <span>74.97% GoP Holding (85.02% Post-8 July 2026) • National Flagship E&P</span>
+            <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-black tracking-tight text-cream mt-6 leading-none">
+              OGDCL
+            </h1>
+            <h2 className="font-serif text-xl sm:text-2xl text-beige mt-3 font-normal">
+              Oil &amp; Gas Development Company Limited — Consolidated Financial Analysis
+            </h2>
+            <p className="text-sm text-beige/90 mt-4 leading-relaxed max-w-xl">
+              An academic financial statement review comparing FY2025 and FY2026 consolidated performance, financial position, horizontal &amp; vertical trends, and key ratios using audited Annual Report disclosures.
+            </p>
           </div>
 
-          <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-white font-cinzel leading-none mb-4 drop-shadow-lg">
-            OGDCL
-          </h1>
+          {/* 3-Presenter Structure Overview */}
+          <div className="mt-8 pt-6 border-t border-olive-muted/40">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-beige mb-3">
+              Three-Presenter Structure
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div className="bg-olive-dark/60 border border-olive-muted/40 rounded-lg p-3">
+                <p className="font-mono text-[10px] text-beige uppercase">Presenter 1</p>
+                <p className="font-semibold text-cream mt-0.5">Company &amp; Performance</p>
+                <p className="text-beige/80 text-[11px] mt-1">Intro, Income Statement, PBT &amp; PAT</p>
+              </div>
+              <div className="bg-olive-dark/60 border border-olive-muted/40 rounded-lg p-3">
+                <p className="font-mono text-[10px] text-beige uppercase">Presenter 2</p>
+                <p className="font-semibold text-cream mt-0.5">Financial Position</p>
+                <p className="text-beige/80 text-[11px] mt-1">Balance Sheet, Assets, Equity &amp; Cash</p>
+              </div>
+              <div className="bg-olive-dark/60 border border-olive-muted/40 rounded-lg p-3">
+                <p className="font-mono text-[10px] text-beige uppercase">Presenter 3</p>
+                <p className="font-semibold text-cream mt-0.5">Analysis &amp; Conclusion</p>
+                <p className="text-beige/80 text-[11px] mt-1">Horizontal, Vertical, Ratios &amp; Summary</p>
+              </div>
+            </div>
+          </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-playfair italic text-sage font-normal leading-tight mb-5">
-            Financial Performance & Structural Analysis
-          </h2>
-
-          <p className="text-sm sm:text-base text-sage-light/90 font-light leading-relaxed mb-8 max-w-xl">
-            A comprehensive comparative financial research monograph analyzing top-line revenue acceleration, the landmark <strong className="font-semibold text-amber">PKR 50.76 Billion Super Tax Reversal</strong>, sovereign circular debt exposure, and unmatched 82% equity solvency.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <button
               onClick={onExplore}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-petrol text-white hover:bg-petrol-light active:scale-[0.98] transition-all duration-300 font-bold text-xs uppercase tracking-widest shadow-lg shadow-petrol/30 group"
+              className="no-print inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cream text-olive hover:bg-beige font-bold text-xs uppercase tracking-wider transition-colors"
             >
-              <span>Explore Research Presentation</span>
-              <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform" />
+              <span>Start Presentation</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
-
-            <span className="text-xs font-mono text-sage-dark hidden sm:inline flex items-center gap-1">
-              Press <kbd className="px-2 py-0.5 rounded bg-midnight-light/50 border border-midnight-light text-white text-[10px]">Space</kbd> or <kbd className="px-2 py-0.5 rounded bg-midnight-light/50 border border-midnight-light text-white text-[10px]">Arrow Keys</kbd>
+            <span className="no-print font-mono text-xs text-beige">
+              Use Arrow Keys or Spacebar to navigate slides
             </span>
           </div>
         </div>
 
-        {/* Bottom Core Metric Ribbon */}
-        <div className="pt-6 border-t border-midnight-light/40 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 bg-midnight-dark/60 p-5 rounded-xl backdrop-blur-sm border border-midnight-light/20">
-          <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-sage-dark block mb-1">FY2026 Net Revenue</span>
-            <span className="text-2xl md:text-3xl font-mono font-bold text-white block">PKR 449.19 B</span>
-            <span className="text-xs font-mono text-petrol-light font-semibold inline-flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5" /> +11.97% YoY (Gross: 500.10 B)
-            </span>
+        {/* Right Visual & Headline Metrics Column */}
+        <div className="lg:col-span-5 bg-beige text-olive flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-olive-muted/30">
+          <div className="h-56 lg:h-64 overflow-hidden">
+            <img
+              src={IMAGES.drillingRigTwilight}
+              alt="OGDCL Drilling Operations"
+              className="w-full h-full object-cover"
+            />
           </div>
 
-          <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-sage-dark block mb-1">FY2026 Net Profit (PAT)</span>
-            <span className="text-2xl md:text-3xl font-mono font-bold text-white block">PKR 242.37 B</span>
-            <span className="text-xs font-mono text-amber font-semibold inline-flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5" /> +42.65% YoY Surge
-            </span>
-          </div>
+          <div className="p-6 md:p-8 space-y-4">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-olive-muted">
+              Consolidated FY2026 Snapshot
+            </p>
 
-          <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-sage-dark block mb-1">Earnings Per Share (EPS)</span>
-            <span className="text-2xl md:text-3xl font-mono font-bold text-white block">PKR 56.35</span>
-            <span className="text-xs font-mono text-sage-light">vs PKR 39.50 in FY25</span>
-          </div>
+            <div className="grid grid-cols-1 gap-3">
+              <div className="bg-cream rounded-lg p-3.5 border border-beige-300 flex items-baseline justify-between">
+                <div>
+                  <p className="text-xs text-olive-muted">Net Revenue (FY2026)</p>
+                  <p className="font-serif text-2xl font-bold text-olive">
+                    PKR {formatBillion(netRevenue26)}
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-bold text-finance-positive">
+                  +11.97% YoY
+                </span>
+              </div>
 
-          <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-sage-dark block mb-1">Shareholders' Equity</span>
-            <span className="text-2xl md:text-3xl font-mono font-bold text-white block">PKR 1.52 T</span>
-            <span className="text-xs font-mono text-sage-light inline-flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-petrol-light" /> Zero Long-Term Debt
-            </span>
+              <div className="bg-cream rounded-lg p-3.5 border border-beige-300 flex items-baseline justify-between">
+                <div>
+                  <p className="text-xs text-olive-muted">Profit After Tax (FY2026)</p>
+                  <p className="font-serif text-2xl font-bold text-olive">
+                    PKR {formatBillion(pat26)}
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-bold text-finance-positive">
+                  +42.65% YoY
+                </span>
+              </div>
+
+              <div className="bg-cream rounded-lg p-3.5 border border-beige-300 flex items-baseline justify-between">
+                <div>
+                  <p className="text-xs text-olive-muted">Total Assets (30 June 2026)</p>
+                  <p className="font-serif text-2xl font-bold text-olive">
+                    PKR {formatBillion(totalAssets26)}
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-bold text-finance-positive">
+                  +11.98% YoY
+                </span>
+              </div>
+            </div>
+
+            <SourceReference citation="OGDCL Consolidated Annual Report FY2026, pp. 308–313" />
           </div>
         </div>
-
       </div>
     </section>
   );

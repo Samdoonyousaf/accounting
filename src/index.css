@@ -6,34 +6,34 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #F5F6F2;
-    color: #26313B;
+    background-color: #FDFBD4;
+    color: #545333;
   }
-  
+
   body {
-    background-color: #F5F6F2;
-    color: #26313B;
+    background-color: #FDFBD4;
+    color: #545333;
     overflow-x: hidden;
   }
 }
 
-/* Custom Scrollbar for Porcelain / Midnight Teal */
+/* Custom Scrollbar for Cream & Olive */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F6F2;
+  background: #FDFBD4;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #DCE7E1;
+  background: #D9D7B6;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #397875;
+  background: #878672;
 }
 
 /* Typography styles */
@@ -50,56 +50,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Perspective wrapper for 3D tilt cards */
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-/* Direct Palette Utilities Guarantee */
-.bg-porcelain { background-color: #F5F6F2 !important; }
-.bg-midnight { background-color: #233449 !important; }
-.bg-midnight-dark { background-color: #172332 !important; }
-.bg-midnight-deep { background-color: #0F1822 !important; }
-.bg-midnight-light { background-color: #2E445F !important; }
-.bg-petrol { background-color: #397875 !important; }
-.bg-petrol-light { background-color: #4C9B97 !important; }
-.bg-petrol-dark { background-color: #2A5A58 !important; }
-.bg-petrol-subtle { background-color: #E7F1F0 !important; }
-.bg-sage { background-color: #DCE7E1 !important; }
-.bg-sage-light { background-color: #EDF3F0 !important; }
-.bg-sage-dark { background-color: #BCCFC5 !important; }
-.bg-amber { background-color: #C58B4A !important; }
-.bg-amber-light { background-color: #D9A469 !important; }
-.bg-amber-dark { background-color: #A66F31 !important; }
-.bg-amber-subtle { background-color: #FBF5EE !important; }
-
-.text-porcelain { color: #F5F6F2 !important; }
-.text-midnight { color: #233449 !important; }
-.text-midnight-dark { color: #172332 !important; }
-.text-petrol { color: #397875 !important; }
-.text-petrol-light { color: #4C9B97 !important; }
-.text-petrol-dark { color: #2A5A58 !important; }
-.text-sage { color: #DCE7E1 !important; }
-.text-sage-light { color: #EDF3F0 !important; }
-.text-sage-dark { color: #BCCFC5 !important; }
-.text-amber { color: #C58B4A !important; }
-.text-amber-light { color: #D9A469 !important; }
-.text-amber-dark { color: #A66F31 !important; }
-.text-ink-primary { color: #26313B !important; }
-.text-ink-secondary { color: #68747C !important; }
-.text-ink-muted { color: #8D99A1 !important; }
-
-.border-border-subtle { border-color: #D8DFDA !important; }
-.border-midnight { border-color: #233449 !important; }
-.border-midnight-light { border-color: #2E445F !important; }
-.border-petrol { border-color: #397875 !important; }
-.border-sage { border-color: #DCE7E1 !important; }
-.border-amber { border-color: #C58B4A !important; }
-
 /* Print / Full Presentation PDF Export Styles */
 @media print {
   @page {
@@ -113,7 +63,7 @@
   }
 
   html, body {
-    background-color: #F5F6F2 !important;
+    background-color: #FDFBD4 !important;
     overflow: visible !important;
   }
 
@@ -136,7 +86,6 @@
     break-after: auto;
   }
 
-  /* Expand scrollable financial tables so every row is included in the PDF */
   .overflow-x-auto,
   .max-h-\[520px\],
   .max-h-\[540px\] {

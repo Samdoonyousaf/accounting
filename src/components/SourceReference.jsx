@@ -1,19 +1,21 @@
 import React from 'react';
-import { FileCheck } from 'lucide-react';
+import { FileText } from 'lucide-react';
 
-export default function SourceReference({
-  report = "OGDCL Annual Report 2026",
-  page,
-  note,
-  description,
-}) {
+export default function SourceReference({ citation, report, page, note, className = '' }) {
   return (
-    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-border-subtle text-[11px] text-ink-primary shadow-subtle hover:border-petrol/40 transition-colors">
-      <FileCheck className="w-3.5 h-3.5 text-petrol shrink-0" />
-      <span className="font-semibold text-midnight">{report}</span>
-      {page && <span className="font-mono text-ink-secondary">p. {page}</span>}
-      {note && <span className="font-mono text-ink-secondary font-medium">• {note}</span>}
-      {description && <span className="text-ink-secondary italic hidden md:inline">({description})</span>}
+    <div
+      className={`inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded bg-beige/60 border border-olive-muted/30 text-[11px] text-olive ${className}`}
+    >
+      <FileText className="w-3 h-3 text-olive shrink-0" />
+      {citation ? (
+        <span className="font-mono text-olive-dark">{citation}</span>
+      ) : (
+        <>
+          <span className="font-semibold text-olive-dark">{report}</span>
+          {page && <span className="font-mono text-olive-muted">• p. {page}</span>}
+          {note && <span className="font-mono text-olive-muted">({note})</span>}
+        </>
+      )}
     </div>
   );
 }
