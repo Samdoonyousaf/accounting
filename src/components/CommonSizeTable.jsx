@@ -7,7 +7,7 @@ export default function CommonSizeTable() {
   const { incomeStatementCommonSize, balanceSheetCommonSize } = calculateVerticalAnalysis();
 
   const activeData = statementView === "income" ? incomeStatementCommonSize : balanceSheetCommonSize;
-  const baseLabel = statementView === "income" ? "Revenue from Contracts (100.00%)" : "Total Assets (100.00%)";
+  const baseLabel = statementView === "income" ? "Net Revenue from Contracts (100.00%)" : "Total Consolidated Assets (100.00%)";
 
   return (
     <div className="bg-white rounded-xl border border-border-subtle shadow-subtle overflow-hidden">
@@ -24,20 +24,22 @@ export default function CommonSizeTable() {
         <div className="inline-flex rounded-lg p-1 bg-white border border-border-subtle">
           <button
             onClick={() => setStatementView("income")}
+            style={statementView === "income" ? { backgroundColor: '#233449', color: '#F5F6F2' } : {}}
             className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-md transition-all ${
               statementView === "income"
-                ? "bg-midnight text-porcelain shadow-sm"
+                ? "shadow-sm"
                 : "text-ink-secondary hover:text-midnight"
             }`}
           >
             <PieChart className="w-3.5 h-3.5 text-petrol" />
-            <span>Income Statement (Base = Revenue)</span>
+            <span>Income Statement (Base = Net Revenue)</span>
           </button>
           <button
             onClick={() => setStatementView("balance")}
+            style={statementView === "balance" ? { backgroundColor: '#233449', color: '#F5F6F2' } : {}}
             className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-md transition-all ${
               statementView === "balance"
-                ? "bg-midnight text-porcelain shadow-sm"
+                ? "shadow-sm"
                 : "text-ink-secondary hover:text-midnight"
             }`}
           >
@@ -48,7 +50,7 @@ export default function CommonSizeTable() {
       </div>
 
       {/* Table Content */}
-      <div className="overflow-x-auto max-h-[520px]">
+      <div className="overflow-x-auto max-h-[540px]">
         <table className="w-full text-left text-xs md:text-sm">
           <thead className="bg-sage/40 border-b border-border-subtle text-ink-secondary font-semibold uppercase tracking-wider text-[11px] sticky top-0 z-10 backdrop-blur-sm">
             <tr>
@@ -57,7 +59,7 @@ export default function CommonSizeTable() {
               <th className="py-3 px-4 text-right">FY2025 Common %</th>
               <th className="py-3 px-4 text-right">FY2026 (PKR B)</th>
               <th className="py-3 px-4 text-right font-bold text-midnight">FY2026 Common %</th>
-              <th className="py-3 px-4 md:px-6 text-right">Structural Shift</th>
+              <th className="py-3 px-4 md:px-6 text-right">Structural Shift (pp)</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border-subtle/50 font-mono">
@@ -69,16 +71,17 @@ export default function CommonSizeTable() {
               return (
                 <tr 
                   key={idx}
+                  style={isBase ? { backgroundColor: '#233449', color: '#F5F6F2' } : {}}
                   className={`transition-colors ${
                     isBase
-                      ? "bg-midnight text-porcelain font-bold"
+                      ? "font-bold"
                       : isSubtotal
                       ? "bg-sage/20 font-semibold text-midnight"
                       : "hover:bg-porcelain text-ink-primary"
                   }`}
                 >
                   <td className={`py-3 px-4 md:px-6 font-sans ${isBase ? "text-white" : ""}`}>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="font-medium">{row.name}</span>
                       {row.note && <span className={`text-[10px] italic ${isBase ? "text-sage-light" : "text-ink-secondary font-mono"}`}>{row.note}</span>}
                     </div>
@@ -106,7 +109,7 @@ export default function CommonSizeTable() {
                           ? "bg-amber-subtle text-amber-dark border border-amber/30" 
                           : "text-ink-secondary"
                       }`}>
-                        {shift > 0 ? `+${shift.toFixed(2)}%` : `${shift.toFixed(2)}%`}
+                        {shift > 0 ? `+${shift.toFixed(2)} pp` : `${shift.toFixed(2)} pp`}
                       </span>
                     )}
                   </td>
@@ -119,15 +122,15 @@ export default function CommonSizeTable() {
 
       {/* Structural Interpretation Guide */}
       <div className="p-4 md:p-6 bg-sage/20 border-t border-border-subtle">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-midnight mb-2 font-mono">Key Common-Size Structural Observations:</h4>
+        <h4 className="text-xs font-bold uppercase tracking-wider text-midnight mb-2 font-mono">Key Common-Size Structural Observations (Consistent with AR2026 pp. 80–81):</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-secondary leading-relaxed">
           <div className="p-3.5 bg-white rounded-lg border border-border-subtle">
-            <strong className="text-midnight block mb-1 font-semibold">Income Statement (Base = Revenue):</strong>
-            Operating expenses consumed 32.88% of revenue in FY26 (up from 29.96% in FY25). However, net profit margin surged from 42.35% to 53.96% (+11.61% structural expansion) because taxation fell from consuming 27.27% of revenue in FY25 to just 3.73% in FY26.
+            <strong className="text-midnight block mb-1 font-semibold">Income Statement (Base = Net Revenue):</strong>
+            Operating expenses absorbed 32.88% of net revenue in FY26 (vs 29.96% in FY25), and pre-tax profit margin fell from 69.62% to 57.69% (−11.93 pp). Yet net profit margin jumped from 42.35% to 53.96% (+11.61 pp) as taxation dropped from 27.27% of revenue to 3.73%.
           </div>
           <div className="p-3.5 bg-white rounded-lg border border-border-subtle">
             <strong className="text-midnight block mb-1 font-semibold">Balance Sheet (Base = Total Assets):</strong>
-            Trade debts represent 32.10% of total company assets in FY26 (down from 37.09%), showing incremental resolution of circular debt balances. Shareholders' equity underpins 82.01% of total assets (up from 81.48%), confirming an exceptionally sound, unencumbered balance sheet.
+            Trade debts declined as a share of total assets from 37.09% to 32.10% (−4.99 pp), while cash & short-term financial assets rose from 12.42% to 17.92% (+5.50 pp). Equity strengthened to 82.01% of total assets (up from 81.48%).
           </div>
         </div>
       </div>

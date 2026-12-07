@@ -1,29 +1,16 @@
 import React, { useState } from 'react';
-import { RAW_FINANCIAL_DATA, formatBillion } from '../data/financialData';
+import { RAW_FINANCIAL_DATA } from '../data/financialData';
 import { IMAGES } from '../data/images';
 import SourceReference from '../components/SourceReference';
-import TiltCard from '../components/TiltCard';
 import InteractiveImage from '../components/InteractiveImage';
-import { 
-  Building2, 
-  BarChart3, 
-  Flame, 
-  Droplets, 
-  ArrowRight, 
-  ShieldAlert, 
-  Layers, 
-  Sparkles,
-  AlertTriangle,
-  CheckCircle2
-} from 'lucide-react';
+import { AlertTriangle, Info } from 'lucide-react';
 import { 
   BarChart, 
   Bar, 
   XAxis, 
   YAxis, 
   Tooltip, 
-  ResponsiveContainer, 
-  Cell 
+  ResponsiveContainer 
 } from 'recharts';
 
 export default function Section03IndustryLandscape() {
@@ -37,7 +24,7 @@ export default function Section03IndustryLandscape() {
     revenueFY26: Number((c.fy2026 / 1000000).toFixed(2)),
     revenueFY25: Number((c.fy2025 / 1000000).toFixed(2)),
     product: c.product,
-    share: c.shareFY26,
+    share: c.grossShareFY26,
   }));
 
   const activePeer = peers.find(p => p.company === selectedPeer) || peers[0];
@@ -45,8 +32,8 @@ export default function Section03IndustryLandscape() {
   const getShortName = (name) => {
     if (name.includes("OGDCL")) return "OGDCL (National Leader)";
     if (name.includes("Mari")) return "Mari Energies (Associate)";
-    if (name.includes("Petroleum")) return "PPL (Pak Petroleum)";
-    if (name.includes("Oilfields")) return "POL (Pak Oilfields)";
+    if (name.includes("Petroleum")) return "PPL (JV Partner)";
+    if (name.includes("Oilfields")) return "POL (JV Partner)";
     return name.split(" ")[0];
   };
 
@@ -63,26 +50,26 @@ export default function Section03IndustryLandscape() {
             The Energy Landscape
           </h2>
           <p className="text-base text-ink-secondary mt-2 max-w-2xl font-light">
-            Upstream exploration & production value chain, customer revenue concentrations, and audited competitive benchmarking across Pakistan's E&P architecture.
+            Customer revenue concentrations (Gross Revenue basis) and verified benchmarking against audited disclosures in OGDCL's FY2025–FY2026 Annual Reports.
           </p>
         </div>
         <div>
-          <SourceReference report="OGDCL Annual Report 2026" page="182 & 186" note="Notes 21.2 & 28 (Customer Concentrations)" />
+          <SourceReference report="OGDCL Annual Report 2026" page="354, 359 & 375" note="Notes 15.1, 21.1 & 38.2" />
         </div>
       </div>
 
-      {/* Customer Concentration Analysis (Editorial 2-Column Grid) */}
+      {/* Customer Concentration Analysis */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         {/* Left: Customer Sales Comparison Chart */}
         <div className="lg:col-span-7 bg-white p-6 md:p-8 rounded-xl border border-border-subtle shadow-subtle space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-petrol font-bold">Concentration Analysis</span>
-              <h3 className="text-lg md:text-xl font-bold text-midnight font-cinzel">Reported Offtake by Client (FY25 vs FY26)</h3>
+              <span className="text-xs font-mono uppercase tracking-widest text-petrol font-bold">Concentration Analysis (Note 38.2)</span>
+              <h3 className="text-lg md:text-xl font-bold text-midnight font-cinzel">Gross Revenue by Major Client (FY25 vs FY26)</h3>
             </div>
             <span className="text-xs font-mono font-bold text-midnight bg-sage/40 px-2.5 py-1 rounded border border-border-subtle">
-              PKR Billion
+              PKR Billion (Gross)
             </span>
           </div>
 
@@ -103,7 +90,7 @@ export default function Section03IndustryLandscape() {
                             <span>FY25: <strong className="font-mono text-sage-light">PKR {d.revenueFY25} B</strong></span>
                             <span>FY26: <strong className="font-mono text-petrol-light">PKR {d.revenueFY26} B</strong></span>
                           </div>
-                          <div className="text-[10px] text-amber-light mt-1 font-mono">Share of FY26 Sales: {d.share}%</div>
+                          <div className="text-[10px] text-amber-light mt-1 font-mono">Share of FY26 Gross Revenue (500.10B): {d.share}%</div>
                         </div>
                       );
                     }
@@ -117,8 +104,8 @@ export default function Section03IndustryLandscape() {
           </div>
 
           <div className="flex items-center justify-center gap-6 text-xs font-mono text-ink-secondary pt-2 border-t border-border-subtle">
-            <span className="flex items-center gap-2"><span className="w-3 h-3 bg-midnight rounded-sm"></span> FY2025</span>
-            <span className="flex items-center gap-2"><span className="w-3 h-3 bg-petrol rounded-sm"></span> FY2026</span>
+            <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-sm" style={{ backgroundColor: '#233449' }}></span> FY2025</span>
+            <span className="flex items-center gap-2"><span className="w-3 h-3 rounded-sm" style={{ backgroundColor: '#397875' }}></span> FY2026</span>
           </div>
         </div>
 
@@ -127,51 +114,50 @@ export default function Section03IndustryLandscape() {
           <div className="p-6 bg-white rounded-xl border border-border-subtle shadow-subtle space-y-4">
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-midnight flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-amber" />
-              <span>Client Dependencies & Circular Risk</span>
+              <span>Client Dependencies & Circular Risk (p. 375)</span>
             </h4>
 
             <div className="space-y-3 text-xs leading-relaxed">
               <div className="p-3.5 bg-sage/20 rounded-lg border border-border-subtle">
                 <div className="flex items-center justify-between mb-1">
                   <strong className="text-midnight font-semibold">Attock Refinery Limited (ARL)</strong>
-                  <span className="font-mono font-bold text-petrol text-xs">29.59% Share</span>
+                  <span className="font-mono font-bold text-petrol text-xs">26.58% Gross</span>
                 </div>
                 <p className="text-ink-secondary">
-                  Largest single client (PKR 132.90B, +22.1% YoY). Fully commercial crude oil refining offtake with reliable payment clearances.
+                  Largest single client (PKR 132.90B vs 108.81B in FY25, +22.14% YoY). Commercial crude oil refining offtake.
                 </p>
               </div>
 
               <div className="p-3.5 bg-amber-subtle/50 rounded-lg border border-amber/20">
                 <div className="flex items-center justify-between mb-1">
                   <strong className="text-midnight font-semibold">SNGPL & SSGCL Gas Offtake</strong>
-                  <span className="font-mono font-bold text-amber-dark text-xs">34.80% Share</span>
+                  <span className="font-mono font-bold text-amber-dark text-xs">31.26% Gross</span>
                 </div>
                 <p className="text-ink-secondary">
-                  Aggregate wholesale sales of PKR 156.31B. However, both utilities account for 100% of the <strong>PKR 508.17B circular debt backlog</strong> due to unrecovered domestic gas subsidies.
+                  Combined gross sales of PKR 156.31B (SNGPL 104.03B + SSGCL 52.28B). Together they owe <strong>PKR 492.90B</strong> of the <strong>PKR 508.17B</strong> overdue circular debt (Note 21.1, p. 359).
                 </p>
               </div>
 
               <div className="p-3.5 bg-sage/20 rounded-lg border border-border-subtle">
                 <div className="flex items-center justify-between mb-1">
-                  <strong className="text-midnight font-semibold">State-Owned Offtake (SOEs)</strong>
-                  <span className="font-mono font-bold text-midnight text-xs">~82% Total</span>
+                  <strong className="text-midnight font-semibold">Disclosed State-Owned Entities (SOEs)</strong>
+                  <span className="font-mono font-bold text-midnight text-xs">47.69% Gross</span>
                 </div>
                 <p className="text-ink-secondary">
-                  More than four-fifths of aggregate revenue is derived from state-controlled enterprises, inextricably linking credit recovery to sovereign fiscal management.
+                  SNGPL (104.03B), SSGCL (52.28B), and other GoP entities (82.19B per Note 38.2) total <strong>PKR 238.50B</strong> (47.69% of PKR 500.10B gross revenue). Top 3 clients represent ~58% (FY25: ~56%).
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Infrastructure Photo */}
           <InteractiveImage
             src={IMAGES.mountainPipeline}
             alt="Trans-Pakistan Hydrocarbon Transmission"
             caption="High-Pressure Transmission Trunklines"
-            location="Sui & Indus Basin Networks"
-            category="Gas Transportation Corridor"
+            location="Indus & Balochistan Supply Corridors"
+            category="Gas Transportation Network"
             aspectRatio="aspect-[16/7]"
-            attribution="OGDCL Annual Report 2026 Photography"
+            attribution="OGDCL Annual Report Photography"
           />
         </div>
 
@@ -181,10 +167,10 @@ export default function Section03IndustryLandscape() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-border-subtle">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-petrol font-bold">Comparative Architecture</span>
-            <h3 className="text-2xl font-bold text-midnight font-cinzel">E&P Sector Peer Benchmark</h3>
+            <span className="text-xs font-mono uppercase tracking-widest text-petrol font-bold">Audited Disclosure Comparison</span>
+            <h3 className="text-2xl font-bold text-midnight font-cinzel">E&P Sector Benchmark & JV Partners</h3>
           </div>
-          <span className="text-xs font-mono text-ink-secondary">Select an operator to inspect profile</span>
+          <span className="text-xs font-mono text-ink-secondary">Select an entity to inspect verified report data</span>
         </div>
 
         {/* Operator Selectors */}
@@ -195,18 +181,19 @@ export default function Section03IndustryLandscape() {
               <button
                 key={p.company}
                 onClick={() => setSelectedPeer(p.company)}
+                style={isSelected ? { backgroundColor: '#233449', color: '#F5F6F2' } : {}}
                 className={`p-4 rounded-xl text-left border transition-all duration-200 ${
                   isSelected 
-                    ? "bg-midnight text-porcelain border-midnight shadow-md scale-[1.02]" 
+                    ? "border-midnight shadow-md scale-[1.02]" 
                     : "bg-white hover:bg-sage/20 text-midnight border-border-subtle shadow-subtle"
                 }`}
               >
                 <span className={`text-[10px] font-mono uppercase block mb-1 ${isSelected ? "text-amber-light" : "text-petrol"}`}>
-                  {p.marketShareGas} Gas • {p.marketShareOil} Oil
+                  {p.revenueFY26 !== null ? "Audited in AR2026" : "External Peer (Not in AR)"}
                 </span>
                 <h5 className="font-bold text-xs truncate">{getShortName(p.company)}</h5>
                 <span className={`text-[11px] block mt-1 ${isSelected ? "text-sage" : "text-ink-secondary"}`}>
-                  PAT: PKR {p.patFY26}B
+                  {p.patFY26 !== null ? `PAT: PKR ${p.patFY26}B` : "Financials Not Disclosed"}
                 </span>
               </button>
             );
@@ -223,40 +210,54 @@ export default function Section03IndustryLandscape() {
               <h4 className="text-2xl sm:text-3xl font-black text-midnight font-cinzel mt-1">
                 {activePeer.company}
               </h4>
-              <p className="text-xs text-ink-secondary mt-0.5">{activePeer.ownership}</p>
+              <p className="text-xs text-ink-secondary mt-0.5">{activePeer.ownership} • <span className="font-mono text-petrol">{activePeer.dataStatus}</span></p>
             </div>
             <div className="text-right">
-              <span className="text-xs font-mono text-ink-secondary uppercase block">FY26 Net Profit Margin</span>
-              <span className="text-3xl font-mono font-bold text-midnight">{activePeer.netMarginFY26}%</span>
+              <span className="text-xs font-mono text-ink-secondary uppercase block">
+                {activePeer.netMarginFY26 !== null ? `FY26 Net Margin (PAT / ${activePeer.revenueLabel})` : "FY26 Net Profit Margin"}
+              </span>
+              <span className="text-3xl font-mono font-bold text-midnight">
+                {activePeer.netMarginFY26 !== null ? `${activePeer.netMarginFY26}%` : "Unavailable"}
+              </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="p-4 bg-sage/20 rounded-lg border border-border-subtle">
-              <span className="text-[10px] font-mono uppercase text-ink-secondary block">FY26 Revenue</span>
-              <span className="text-lg font-mono font-bold text-midnight">PKR {activePeer.revenueFY26} B</span>
+          {activePeer.revenueFY26 !== null ? (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div className="p-4 bg-sage/20 rounded-lg border border-border-subtle">
+                <span className="text-[10px] font-mono uppercase text-ink-secondary block">FY26 {activePeer.revenueLabel}</span>
+                <span className="text-lg font-mono font-bold text-midnight">PKR {activePeer.revenueFY26} B</span>
+              </div>
+              <div className="p-4 bg-sage/20 rounded-lg border border-border-subtle">
+                <span className="text-[10px] font-mono uppercase text-ink-secondary block">FY26 Net Profit (PAT)</span>
+                <span className="text-lg font-mono font-bold text-petrol">PKR {activePeer.patFY26} B</span>
+              </div>
+              <div className="p-4 bg-sage/20 rounded-lg border border-border-subtle">
+                <span className="text-[10px] font-mono uppercase text-ink-secondary block">Total Assets (FY26)</span>
+                <span className="text-lg font-mono font-bold text-midnight">PKR {activePeer.totalAssetsFY26} B</span>
+              </div>
+              <div className="p-4 bg-sage/20 rounded-lg border border-border-subtle">
+                <span className="text-[10px] font-mono uppercase text-ink-secondary block">Total Equity / Net Assets</span>
+                <span className="text-lg font-mono font-bold text-midnight">PKR {activePeer.equityFY26} B</span>
+              </div>
             </div>
-            <div className="p-4 bg-sage/20 rounded-lg border border-border-subtle">
-              <span className="text-[10px] font-mono uppercase text-ink-secondary block">FY26 Net Profit</span>
-              <span className="text-lg font-mono font-bold text-petrol">PKR {activePeer.patFY26} B</span>
+          ) : (
+            <div className="p-5 bg-amber-subtle/40 rounded-lg border border-amber/30 flex items-start gap-3 text-xs text-ink-secondary">
+              <Info className="w-4 h-4 text-amber-dark shrink-0 mt-0.5" />
+              <div>
+                <strong className="text-midnight block mb-0.5">Audit Scope Verification Notice:</strong>
+                Financial statements and national market shares for <strong>{activePeer.company}</strong> are not published inside OGDCL's FY2025 or FY2026 Annual Reports. Per strict audit rules prohibiting unverified external estimates, financial figures are marked as unavailable rather than fabricated.
+              </div>
             </div>
-            <div className="p-4 bg-sage/20 rounded-lg border border-border-subtle">
-              <span className="text-[10px] font-mono uppercase text-ink-secondary block">Total Balance Sheet</span>
-              <span className="text-lg font-mono font-bold text-midnight">PKR {activePeer.totalAssetsFY26} B</span>
-            </div>
-            <div className="p-4 bg-sage/20 rounded-lg border border-border-subtle">
-              <span className="text-[10px] font-mono uppercase text-ink-secondary block">National Share</span>
-              <span className="text-lg font-mono font-bold text-midnight">{activePeer.marketShareGas} Gas / {activePeer.marketShareOil} Oil</span>
-            </div>
-          </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div className="p-4 bg-amber-subtle/30 rounded-lg border border-amber/20">
-              <strong className="text-midnight font-semibold block mb-1">Circular Debt Vulnerability:</strong>
+              <strong className="text-midnight font-semibold block mb-1">Circular Debt / Data Disclosure:</strong>
               <p className="text-ink-secondary leading-relaxed">{activePeer.circularDebtExposure}</p>
             </div>
             <div className="p-4 bg-sage/20 rounded-lg border border-border-subtle">
-              <strong className="text-midnight font-semibold block mb-1">Competitive Moat / Core Advantage:</strong>
+              <strong className="text-midnight font-semibold block mb-1">Operational Role & Verified Footprint:</strong>
               <p className="text-ink-secondary leading-relaxed">{activePeer.keyStrength}</p>
             </div>
           </div>

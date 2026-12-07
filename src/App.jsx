@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import PresentationShell from './components/PresentationShell';
 import Section01Cover from './sections/Section01Cover';
 import Section02CompanyProfile from './sections/Section02CompanyProfile';
@@ -13,6 +13,28 @@ import Section10ConclusionReferences from './sections/Section10ConclusionReferen
 
 export default function App() {
   const [currentSection, setCurrentSection] = useState("s01");
+  const [isPrinting, setIsPrinting] = useState(false);
+
+  const handleDownloadPdf = useCallback(() => {
+    setIsPrinting(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isPrinting) return;
+    const timer = setTimeout(() => {
+      window.print();
+    }, 650);
+
+    const handleAfterPrint = () => {
+      setIsPrinting(false);
+    };
+
+    window.addEventListener('afterprint', handleAfterPrint);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('afterprint', handleAfterPrint);
+    };
+  }, [isPrinting]);
 
   const renderSection = () => {
     switch (currentSection) {
@@ -35,16 +57,43 @@ export default function App() {
       case "s09":
         return <Section09FinancialFindings />;
       case "s10":
-        return <Section10ConclusionReferences onRestart={() => setCurrentSection("s01")} />;
+        return <Section10ConclusionReferences onRestart={() => setCurrentSection("s01")} onDownloadPdf={handleDownloadPdf} />;
       default:
         return <Section01Cover onExplore={() => setCurrentSection("s02")} />;
     }
   };
 
+  if (isPrinting) {
+    return (
+      <div className="bg-porcelain text-midnight min-h-screen">
+        <div className="no-print fixed top-4 right-4 z-50 bg-midnight text-porcelain px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-3 text-xs font-mono">
+          <span>Preparing all 10 sections for PDF export...</span>
+          <button
+            onClick={() => setIsPrinting(false)}
+            className="px-2.5 py-1 rounded bg-petrol text-white font-bold hover:opacity-90"
+          >
+            Back to Slides
+          </button>
+        </div>
+        <div className="print-section-break py-4"><Section01Cover onExplore={() => {}} /></div>
+        <div className="print-section-break"><Section02CompanyProfile /></div>
+        <div className="print-section-break"><Section03IndustryLandscape /></div>
+        <div className="print-section-break"><Section04BalanceSheet /></div>
+        <div className="print-section-break"><Section05IncomeStatement /></div>
+        <div className="print-section-break"><Section06ChangesInEquity /></div>
+        <div className="print-section-break"><Section07HorizontalAnalysis /></div>
+        <div className="print-section-break"><Section08VerticalAnalysis /></div>
+        <div className="print-section-break"><Section09FinancialFindings /></div>
+        <div className="print-section-break"><Section10ConclusionReferences onRestart={() => {}} onDownloadPdf={handleDownloadPdf} printAllTabs={true} /></div>
+      </div>
+    );
+  }
+
   return (
     <PresentationShell
       currentSection={currentSection}
       onSectionChange={setCurrentSection}
+      onDownloadPdf={handleDownloadPdf}
     >
       {renderSection()}
     </PresentationShell>

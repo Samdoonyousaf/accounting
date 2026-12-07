@@ -1,8 +1,7 @@
 import React from 'react';
-import { RAW_FINANCIAL_DATA, formatBillion, formatPercent, toBillion } from '../data/financialData';
+import { RAW_FINANCIAL_DATA, toBillion } from '../data/financialData';
 import SourceReference from '../components/SourceReference';
 import AnimatedMetric from '../components/AnimatedMetric';
-import TiltCard from '../components/TiltCard';
 import { 
   BarChart, 
   Bar, 
@@ -12,16 +11,17 @@ import {
   ResponsiveContainer, 
   Cell 
 } from 'recharts';
-import { ShieldCheck, Award, ArrowRight, DollarSign, PieChart, Landmark } from 'lucide-react';
+import { Landmark, Info } from 'lucide-react';
 
 export default function Section06ChangesInEquity() {
   const eq = RAW_FINANCIAL_DATA.equityMovement;
 
   const equityBridgeData = [
-    { name: "Opening Equity (1 July 2025)", amount: 1348.24, running: 1348.24, isPositive: true },
-    { name: "Profit for Year (PAT)", amount: 242.37, running: 1590.61, isPositive: true },
-    { name: "Other Comprehensive Loss", amount: -2.25, running: 1588.36, isPositive: false },
-    { name: "Dividends Distributed", amount: -68.81, running: 1519.55, isPositive: false },
+    { name: "Opening Equity (1 Jul 2025)", delta: 1348.24, range: [0, 1348.24], running: 1348.24, type: "start" },
+    { name: "Profit for Year (PAT)", delta: 242.37, range: [1348.24, 1590.61], running: 1590.61, type: "pos" },
+    { name: "Other Comprehensive Loss", delta: -2.25, range: [1588.36, 1590.61], running: 1588.36, type: "neg" },
+    { name: "Dividends Recognized", delta: -68.81, range: [1519.55, 1588.36], running: 1519.55, type: "neg" },
+    { name: "Closing Equity (30 Jun 2026)", delta: 1519.55, range: [0, 1519.55], running: 1519.55, type: "end" },
   ];
 
   return (
@@ -37,50 +37,53 @@ export default function Section06ChangesInEquity() {
             The Evolution of Shareholders' Equity
           </h2>
           <p className="text-base text-ink-secondary mt-2 max-w-2xl font-light">
-            Extracting the Audited Consolidated Statement of Changes in Equity. Tracking book value progression, retained earnings capitalization, and sovereign dividend payouts.
+            Audited Consolidated Statement of Changes in Equity (AR2026 p. 312). Tracking book value progression, retained earnings accumulation, and cash dividends.
           </p>
         </div>
         <div>
-          <SourceReference report="OGDCL Annual Report 2026" page="158" note="Consolidated Statement of Changes in Equity" />
+          <SourceReference report="OGDCL Annual Report 2026" page="312 & 398" note="Consolidated SOCIE & Note 49.1 (AR2025 p. 268)" />
         </div>
       </div>
 
       {/* Monumental Interactive KPI Figures */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
         <AnimatedMetric
-          label="Closing Equity (FY26)"
+          label="Closing Equity (30 Jun 2026)"
           value="1.52"
           prefix="PKR "
           suffix=" T"
-          unit="Trillion"
+          unit="PKR 1,519.55 B"
           change={12.71}
-          changeLabel="Net Capital Accretion"
+          changeLabel="vs 1,348.24B FY25"
           theme="white"
-          source="Page 158"
+          source="AR2026 p. 312"
+          formula="Opening (1,348.24B) + TCI (240.13B) − Dividends (68.81B)"
         />
 
         <AnimatedMetric
-          label="Unappropriated Reserves"
+          label="Unappropriated Profit"
           value="1.44"
           prefix="PKR "
           suffix=" T"
-          unit="Trillion"
-          change={13.9}
-          changeLabel="94.8% of Total Equity"
+          unit="PKR 1,441.24 B"
+          change={13.37}
+          changeLabel="94.85% of Total Equity"
           theme="white"
-          source="Page 158"
+          source="AR2026 pp. 308 & 312"
+          formula="(1,441.24B − 1,271.32B) ÷ 1,271.32B = +13.37%"
         />
 
         <AnimatedMetric
-          label="Dividends Distributed"
+          label="Dividends Recognized in SOCIE"
           value="68.81"
           prefix="PKR "
           suffix=" B"
-          unit="Billion"
+          unit="Rs 16.00 / Share"
           change={13.88}
-          changeLabel="Rs 16.00 / Share"
+          changeLabel="vs 60.43B (Rs 14.05/sh)"
           theme="white"
-          source="Page 158"
+          source="AR2026 p. 312"
+          formula="Final 2025 (5.00) + 1st (3.50) + 2nd (4.25) + 3rd (3.25)"
         />
 
         <AnimatedMetric
@@ -88,31 +91,32 @@ export default function Section06ChangesInEquity() {
           value="353.31"
           prefix="PKR "
           suffix=""
-          unit="Rupees"
+          unit="4,300.93M Shares"
           change={12.71}
           changeLabel="vs 313.48 in FY25"
           theme="white"
-          source="Page 158"
+          source="AR2026 p. 308 & Note 4"
+          formula="PKR 1,519,547,299k ÷ 4,300,928.4k shares"
         />
       </div>
 
-      {/* Visual Equity Bridge */}
+      {/* Visual Floating Equity Bridge */}
       <div className="bg-white p-6 md:p-8 rounded-xl border border-border-subtle shadow-subtle space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border-subtle">
           <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-petrol font-bold">Capital Evolution</span>
-            <h3 className="text-lg md:text-xl font-bold text-midnight font-cinzel">FY2026 Equity Progression Bridge (PKR Billion)</h3>
+            <span className="text-xs font-mono uppercase tracking-widest text-petrol font-bold">Capital Evolution (p. 312)</span>
+            <h3 className="text-lg md:text-xl font-bold text-midnight font-cinzel">FY2026 Consolidated Equity Progression Bridge (PKR Billion)</h3>
           </div>
           <span className="text-xs font-mono text-ink-secondary bg-sage/30 px-2.5 py-1 rounded border border-border-subtle">
-            Audited Figures in PKR Billion
+            Audited Consolidated Figures (PKR Billion)
           </span>
         </div>
 
         <div className="h-64 sm:h-72 w-full pt-2">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={equityBridgeData} margin={{ top: 10, right: 10, left: -20, bottom: 25 }}>
+            <BarChart data={equityBridgeData} margin={{ top: 10, right: 10, left: -15, bottom: 25 }}>
               <XAxis dataKey="name" tick={{ fill: '#68747C', fontSize: 10 }} />
-              <YAxis tick={{ fill: '#68747C', fontSize: 11 }} />
+              <YAxis tick={{ fill: '#68747C', fontSize: 11 }} domain={[0, 1700]} />
               <Tooltip
                 content={({ active, payload }) => {
                   if (active && payload && payload.length) {
@@ -120,21 +124,28 @@ export default function Section06ChangesInEquity() {
                     return (
                       <div className="p-3 bg-midnight text-porcelain rounded-lg text-xs shadow-xl border border-midnight-light/40">
                         <strong className="block text-sm mb-1 text-white">{d.name}</strong>
-                        <div>Net Movement: <span className={`font-mono font-bold ${d.isPositive ? 'text-petrol-light' : 'text-amber-light'}`}>
-                          {d.amount > 0 ? `+PKR ${d.amount} B` : `-PKR ${Math.abs(d.amount)} B`}
-                        </span></div>
-                        <div className="text-sage mt-1 font-mono">Resulting Balance: PKR {d.running} B</div>
+                        <div>
+                          {d.type === 'start' || d.type === 'end' ? 'Equity Balance: ' : 'Movement: '}
+                          <span className={`font-mono font-bold ${d.delta >= 0 ? 'text-petrol-light' : 'text-amber-light'}`}>
+                            {d.delta >= 0 ? `PKR ${d.delta.toFixed(2)} B` : `−PKR ${Math.abs(d.delta).toFixed(2)} B`}
+                          </span>
+                        </div>
+                        <div className="text-sage mt-1 font-mono">Closing / Running Equity: PKR {d.running.toFixed(2)} B</div>
                       </div>
                     );
                   }
                   return null;
                 }}
               />
-              <Bar dataKey="running" radius={[3, 3, 0, 0]}>
+              <Bar dataKey="range" radius={[3, 3, 3, 3]}>
                 {equityBridgeData.map((entry, index) => (
                   <Cell 
                     key={`cell-${index}`} 
-                    fill={index === 0 ? "#233449" : index === equityBridgeData.length - 1 ? "#397875" : entry.isPositive ? "#4a9c98" : "#C58B4A"} 
+                    fill={
+                      entry.type === "start" ? "#233449" :
+                      entry.type === "end" ? "#2A5A58" :
+                      entry.type === "pos" ? "#4C9B97" : "#C58B4A"
+                    } 
                   />
                 ))}
               </Bar>
@@ -149,9 +160,9 @@ export default function Section06ChangesInEquity() {
         {/* Left: FY26 Dividend Tranches */}
         <div className="lg:col-span-6 bg-white p-6 md:p-8 rounded-xl border border-border-subtle shadow-subtle space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
-            <h4 className="font-bold text-midnight text-base font-cinzel">FY2026 Quarterly Dividend Stream</h4>
+            <h4 className="font-bold text-midnight text-base font-cinzel">Distributions Recognized in FY2026 SOCIE</h4>
             <span className="font-mono text-xs font-bold text-petrol bg-petrol-subtle px-2.5 py-0.5 rounded border border-petrol/20">
-              Rs 16.00 / Share Total
+              Rs 16.00 / Share Recognized
             </span>
           </div>
 
@@ -163,15 +174,22 @@ export default function Section06ChangesInEquity() {
                   <span className="text-[11px] text-ink-secondary font-mono">{div.rate}</span>
                 </div>
                 <span className="font-mono font-bold text-midnight text-sm">
-                  PKR {toBillion(div.amount)} B
+                  PKR {toBillion(div.amount).toFixed(2)} B
                 </span>
               </div>
             ))}
           </div>
 
           <div className="p-3.5 bg-midnight text-porcelain rounded-lg flex justify-between items-center text-xs font-bold border border-midnight-light/30 shadow-sm">
-            <span>Aggregate FY2026 Distribution</span>
-            <span className="font-mono text-sm text-petrol-light">PKR 68.81 Billion</span>
+            <span>Total Recognized in FY2026 SOCIE (p. 312)</span>
+            <span className="font-mono text-sm text-petrol-light">PKR 68.81 B (Rs 16.00/sh)</span>
+          </div>
+
+          <div className="p-3 rounded-lg bg-amber-subtle/40 border border-amber/20 flex items-start gap-2.5 text-[11px] text-ink-secondary">
+            <Info className="w-4 h-4 text-amber-dark shrink-0 mt-0.5" />
+            <span>
+              <strong>Post-Year-End Final Dividend (Note 49.1, p. 398):</strong> On 4 Sep 2026, the Board recommended a Final Dividend of <strong>Rs 6.00/share (PKR 25.81B)</strong> for FY2026, bringing total dividends <em>declared for</em> FY2026 to <strong>Rs 17.00/share</strong> (3.50 + 4.25 + 3.25 + 6.00), vs Rs 15.05/share declared for FY2025 (AR2026 p. 21).
+            </span>
           </div>
         </div>
 
@@ -184,23 +202,23 @@ export default function Section06ChangesInEquity() {
             </h4>
 
             <div className="p-3.5 bg-sage/20 rounded-lg border border-border-subtle space-y-1">
-              <strong className="text-midnight block font-semibold">Conservative 28.39% Dividend Payout Ratio:</strong>
+              <strong className="text-midnight block font-semibold">Dividend Payout Ratio (28.39% SOCIE / 30.17% Declared):</strong>
               <p className="text-ink-secondary">
-                While total dividend disbursements increased by 13.88% (PKR 68.81B vs PKR 60.43B), the dividend payout ratio contracted from 35.57% in FY25 to 28.39% in FY26 due to the Super Tax reversal windfall.
+                Recognized dividends rose +13.88% (PKR 68.81B vs 60.43B), yet the recognized payout ratio fell from 35.57% in FY25 to <strong>28.39%</strong> in FY26 due to the Super Tax reversal. On an annual-declaration basis (Rs 17.00 ÷ Rs 56.35 EPS), the FY26 payout ratio is <strong>30.17%</strong> (vs 38.10% in FY25).
               </p>
             </div>
 
             <div className="p-3.5 bg-sage/20 rounded-lg border border-border-subtle space-y-1">
               <strong className="text-midnight block font-semibold">Internal Capex Self-Funding:</strong>
               <p className="text-ink-secondary">
-                By retaining <strong>71.61% of net profits (PKR 173.56 Billion)</strong> in unappropriated reserves, OGDCL completely funds its drilling, exploration, and compression plant investments without incurring bank debt.
+                By retaining <strong>71.61% of net profit (PKR 173.56B</strong> before OCI & reserve transfers), OGDCL self-funded <strong>PKR 108.20B</strong> in capital expenditure and <strong>PKR 32.83B</strong> in associate investments (PIOL & PMPL) in FY26 without taking on bank debt (Cash Flows p. 313).
               </p>
             </div>
 
             <div className="p-3.5 bg-amber-subtle/50 rounded-lg border border-amber/20 space-y-1">
-              <strong className="text-midnight block font-semibold">Fiscal Contribution to Federal Treasury:</strong>
+              <strong className="text-midnight block font-semibold">Cash Dividends Paid to Government (Note 43, p. 387):</strong>
               <p className="text-ink-secondary">
-                With a 74.97% Government of Pakistan shareholding, approximately <strong>PKR 51.59 Billion</strong> of the cash dividend flowed directly to the federal exchequer as non-tax sovereign revenue.
+                Out of PKR 68.76B cash dividends paid during FY26 (p. 313), <strong>PKR 58.51 Billion</strong> accrued directly to the Government of Pakistan (PKR 53.35B) and Privatisation Commission (PKR 5.16B) — reflecting combined 85.02% sovereign entitlement including OEET holdings (Note 43 & Value Addition p. 84).
               </p>
             </div>
           </div>

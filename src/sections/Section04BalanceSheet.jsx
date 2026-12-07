@@ -9,10 +9,8 @@ import {
   XAxis, 
   YAxis, 
   Tooltip, 
-  ResponsiveContainer, 
-  Cell 
+  ResponsiveContainer 
 } from 'recharts';
-import { ShieldCheck, AlertCircle, TrendingUp, Layers, CheckCircle2, DollarSign } from 'lucide-react';
 
 export default function Section04BalanceSheet() {
   const [statementFilter, setStatementFilter] = useState("all"); // 'all', 'assets', 'liab_equity'
@@ -23,6 +21,17 @@ export default function Section04BalanceSheet() {
     { name: "Non-Current Liabilities", fy2025: toBillion(bs.nonCurrentLiabilities[4].fy2025), fy2026: toBillion(bs.nonCurrentLiabilities[4].fy2026), share: "9.70%" },
     { name: "Current Liabilities", fy2025: toBillion(bs.currentLiabilities[4].fy2025), fy2026: toBillion(bs.currentLiabilities[4].fy2026), share: "8.29%" },
   ];
+
+  const renderVarianceCell = (fy25, fy26, invert = false) => {
+    const diff = fy26 - fy25;
+    if (fy25 === 0 && fy26 === 0) return <span className="text-ink-muted">0.00%</span>;
+    if (fy25 === 0) return <span className="text-petrol font-semibold">New</span>;
+    const pct = (diff / Math.abs(fy25)) * 100;
+    let colorClass = "text-ink-secondary";
+    if (pct > 0) colorClass = invert ? "text-amber-dark font-semibold" : "text-petrol font-semibold";
+    else if (pct < 0) colorClass = invert ? "text-petrol font-semibold" : "text-amber-dark font-semibold";
+    return <span className={colorClass}>{formatPercent(pct)}</span>;
+  };
 
   return (
     <section className="max-w-7xl mx-auto px-6 md:px-12 py-8 space-y-12">
@@ -37,26 +46,27 @@ export default function Section04BalanceSheet() {
             The Financial Position
           </h2>
           <p className="text-base text-ink-secondary mt-2 max-w-2xl font-light">
-            Audited Consolidated Statement of Financial Position comparing FY2025 and FY2026. Evaluating liquidity, sovereign receivable concentrations, and equity unappropriated reserves.
+            Audited Consolidated Statement of Financial Position comparing FY2025 and FY2026. Evaluating liquidity, sovereign receivable concentrations, and unencumbered equity solvency.
           </p>
         </div>
         <div>
-          <SourceReference report="OGDCL Annual Report 2026" page="156" note="Consolidated Statement of Financial Position" />
+          <SourceReference report="OGDCL Annual Report 2026" page="308–309" note="Consolidated Statement of Financial Position (AR2025 pp. 264–265)" />
         </div>
       </div>
 
       {/* Monumental Interactive KPI Bar using AnimatedMetric */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
         <AnimatedMetric
-          label="Total Balance Sheet Assets"
+          label="Total Consolidated Assets"
           value="1.85"
           prefix="PKR "
           suffix=" T"
-          unit="Trillion"
+          unit="PKR 1,852.83 B"
           change={11.98}
           changeLabel="YoY Expansion"
           theme="white"
-          source="Page 156"
+          source="AR2026 p. 309"
+          formula="Non-Current (620.99B) + Current (1,231.84B)"
         />
 
         <AnimatedMetric
@@ -64,11 +74,12 @@ export default function Section04BalanceSheet() {
           value="1.52"
           prefix="PKR "
           suffix=" T"
-          unit="Trillion"
-          change={12.44}
-          changeLabel="82.01% Solvency"
+          unit="PKR 1,519.55 B"
+          change={12.71}
+          changeLabel="82.01% of Assets"
           theme="white"
-          source="Page 156"
+          source="AR2026 p. 308"
+          formula="Share Capital + Reserves + Unappropriated Profit"
         />
 
         <AnimatedMetric
@@ -77,10 +88,11 @@ export default function Section04BalanceSheet() {
           prefix="PKR "
           suffix=" B"
           unit="Billion"
-          change={18.4}
-          changeLabel="T-Bills & Cash"
+          change={61.57}
+          changeLabel="TDRs, Funds & Cash"
           theme="white"
-          source="Note 24 & 25"
+          source="Notes 26 & 27 (p. 364)"
+          formula="Other Financial Assets (269.92B) + Cash (62.14B)"
         />
 
         <AnimatedMetric
@@ -88,24 +100,25 @@ export default function Section04BalanceSheet() {
           value="508.17"
           prefix="PKR "
           suffix=" B"
-          unit="Billion"
-          change={-15.2}
-          invertSentiment={false}
-          changeLabel="85.4% of Debtors"
+          unit="85.43% of Debtors"
+          change={-7.60}
+          invertSentiment={true}
+          changeLabel="vs 549.98B in FY25"
           theme="white"
-          source="Note 21.1"
+          source="Note 21.1 (p. 359)"
+          formula="Overdue share of PKR 594.85B total trade debts"
         />
       </div>
 
-      {/* Main Asymmetric Grid: Statement Table Left (58%) vs Analytical Visualizations Right (42%) */}
+      {/* Main Asymmetric Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        {/* Left Column: Carefully Typeset Financial Statement Table */}
+        {/* Left Column: Complete Consolidated Balance Sheet Table */}
         <div className="lg:col-span-7 bg-white rounded-xl border border-border-subtle shadow-subtle overflow-hidden">
           <div className="p-4 md:p-6 bg-sage/20 border-b border-border-subtle flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="font-bold text-midnight text-base md:text-lg font-cinzel">Consolidated Balance Sheet Extract</h3>
-              <p className="text-xs text-ink-secondary mt-0.5 font-mono">Reported in PKR Billion (Converted from PKR '000 baseline)</p>
+              <h3 className="font-bold text-midnight text-base md:text-lg font-cinzel">Consolidated Statement of Financial Position</h3>
+              <p className="text-xs text-ink-secondary mt-0.5 font-mono">Converted to PKR Billion from exact audited PKR '000 (pp. 308–309)</p>
             </div>
             
             <div className="flex gap-1 bg-white p-1 rounded-lg border border-border-subtle">
@@ -126,14 +139,14 @@ export default function Section04BalanceSheet() {
             </div>
           </div>
 
-          <div className="overflow-x-auto max-h-[480px]">
+          <div className="overflow-x-auto max-h-[520px]">
             <table className="w-full text-left text-xs">
               <thead className="bg-sage/40 border-b border-border-subtle text-ink-secondary font-mono uppercase text-[10px] sticky top-0 z-10 backdrop-blur-sm">
                 <tr>
                   <th className="py-2.5 px-4 font-semibold">Statement Line Item</th>
                   <th className="py-2.5 px-3 text-right">FY2025 (PKR B)</th>
                   <th className="py-2.5 px-3 text-right">FY2026 (PKR B)</th>
-                  <th className="py-2.5 px-4 text-right">YoY Variance</th>
+                  <th className="py-2.5 px-4 text-right">YoY %</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-subtle/50 font-mono">
@@ -143,47 +156,35 @@ export default function Section04BalanceSheet() {
                     <tr className="bg-sage/10 font-bold font-sans text-midnight text-[11px]">
                       <td colSpan={4} className="py-2 px-4 uppercase tracking-wider font-mono">Non-Current Assets</td>
                     </tr>
-                    {bs.nonCurrentAssets.map((item) => {
-                      const diff = item.fy2026 - item.fy2025;
-                      const pct = item.fy2025 !== 0 ? (diff / Math.abs(item.fy2025)) * 100 : 0;
-                      return (
-                        <tr key={item.id} className={item.isSubtotal ? "bg-sage/20 font-bold" : "hover:bg-porcelain transition-colors"}>
-                          <td className="py-2 px-4 font-sans text-midnight">{item.name}</td>
-                          <td className="py-2 px-3 text-right text-ink-secondary">{formatBillion(item.fy2025)}</td>
-                          <td className="py-2 px-3 text-right font-bold text-midnight">{formatBillion(item.fy2026)}</td>
-                          <td className="py-2 px-4 text-right">
-                            <span className={pct > 0 ? "text-petrol font-semibold" : pct < 0 ? "text-amber-dark font-semibold" : "text-ink-secondary"}>
-                              {formatPercent(pct)}
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </>
-                )}
+                    {bs.nonCurrentAssets.map((item) => (
+                      <tr key={item.id} className={item.isSubtotal ? "bg-sage/20 font-bold" : "hover:bg-porcelain transition-colors"}>
+                        <td className="py-2 px-4 font-sans text-midnight">{item.name}</td>
+                        <td className="py-2 px-3 text-right text-ink-secondary">{formatBillion(item.fy2025)}</td>
+                        <td className="py-2 px-3 text-right font-bold text-midnight">{formatBillion(item.fy2026)}</td>
+                        <td className="py-2 px-4 text-right">{renderVarianceCell(item.fy2025, item.fy2026)}</td>
+                      </tr>
+                    ))}
 
-                {/* Current Assets */}
-                {(statementFilter === "all" || statementFilter === "assets") && (
-                  <>
                     <tr className="bg-sage/10 font-bold font-sans text-midnight text-[11px]">
                       <td colSpan={4} className="py-2 px-4 uppercase tracking-wider font-mono">Current Assets</td>
                     </tr>
-                    {bs.currentAssets.map((item) => {
-                      const diff = item.fy2026 - item.fy2025;
-                      const pct = item.fy2025 !== 0 ? (diff / Math.abs(item.fy2025)) * 100 : 0;
-                      return (
-                        <tr key={item.id} className={item.isSubtotal ? "bg-sage/20 font-bold" : "hover:bg-porcelain transition-colors"}>
-                          <td className="py-2 px-4 font-sans text-midnight">{item.name}</td>
-                          <td className="py-2 px-3 text-right text-ink-secondary">{formatBillion(item.fy2025)}</td>
-                          <td className="py-2 px-3 text-right font-bold text-midnight">{formatBillion(item.fy2026)}</td>
-                          <td className="py-2 px-4 text-right">
-                            <span className={pct > 0 ? "text-petrol font-semibold" : pct < 0 ? "text-amber-dark font-semibold" : "text-ink-secondary"}>
-                              {formatPercent(pct)}
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })}
+                    {bs.currentAssets.map((item) => (
+                      <tr key={item.id} className={item.isSubtotal ? "bg-sage/20 font-bold" : "hover:bg-porcelain transition-colors"}>
+                        <td className="py-2 px-4 font-sans text-midnight">{item.name}</td>
+                        <td className="py-2 px-3 text-right text-ink-secondary">{formatBillion(item.fy2025)}</td>
+                        <td className="py-2 px-3 text-right font-bold text-midnight">{formatBillion(item.fy2026)}</td>
+                        <td className="py-2 px-4 text-right">{renderVarianceCell(item.fy2025, item.fy2026)}</td>
+                      </tr>
+                    ))}
+
+                    <tr style={{ backgroundColor: '#233449', color: '#F5F6F2' }} className="font-bold">
+                      <td className="py-2.5 px-4 font-sans text-white">{bs.totalAssets.name}</td>
+                      <td className="py-2.5 px-3 text-right text-sage-light">{formatBillion(bs.totalAssets.fy2025)}</td>
+                      <td className="py-2.5 px-3 text-right text-white">{formatBillion(bs.totalAssets.fy2026)}</td>
+                      <td className="py-2.5 px-4 text-right text-petrol-light">
+                        {formatPercent(((bs.totalAssets.fy2026 - bs.totalAssets.fy2025) / bs.totalAssets.fy2025) * 100)}
+                      </td>
+                    </tr>
                   </>
                 )}
 
@@ -191,28 +192,56 @@ export default function Section04BalanceSheet() {
                 {(statementFilter === "all" || statementFilter === "liab_equity") && (
                   <>
                     <tr className="bg-sage/10 font-bold font-sans text-midnight text-[11px]">
-                      <td colSpan={4} className="py-2 px-4 uppercase tracking-wider font-mono">Shareholders' Equity & Liabilities</td>
+                      <td colSpan={4} className="py-2 px-4 uppercase tracking-wider font-mono">Share Capital & Reserves</td>
                     </tr>
                     {bs.equity.map((item) => (
                       <tr key={item.id} className={item.isSubtotal ? "bg-sage/20 font-bold" : "hover:bg-porcelain transition-colors"}>
                         <td className="py-2 px-4 font-sans text-midnight">{item.name}</td>
                         <td className="py-2 px-3 text-right text-ink-secondary">{formatBillion(item.fy2025)}</td>
                         <td className="py-2 px-3 text-right font-bold text-midnight">{formatBillion(item.fy2026)}</td>
-                        <td className="py-2 px-4 text-right font-semibold text-petrol">
-                          {formatPercent(((item.fy2026 - item.fy2025) / item.fy2025) * 100)}
-                        </td>
+                        <td className="py-2 px-4 text-right">{renderVarianceCell(item.fy2025, item.fy2026)}</td>
                       </tr>
                     ))}
+
+                    <tr className="bg-sage/10 font-bold font-sans text-midnight text-[11px]">
+                      <td colSpan={4} className="py-2 px-4 uppercase tracking-wider font-mono">Non-Current Liabilities</td>
+                    </tr>
+                    {bs.nonCurrentLiabilities.map((item) => (
+                      <tr key={item.id} className={item.isSubtotal ? "bg-sage/20 font-bold" : "hover:bg-porcelain transition-colors"}>
+                        <td className="py-2 px-4 font-sans text-midnight">{item.name}</td>
+                        <td className="py-2 px-3 text-right text-ink-secondary">{formatBillion(item.fy2025)}</td>
+                        <td className="py-2 px-3 text-right font-bold text-midnight">{formatBillion(item.fy2026)}</td>
+                        <td className="py-2 px-4 text-right">{renderVarianceCell(item.fy2025, item.fy2026, true)}</td>
+                      </tr>
+                    ))}
+
+                    <tr className="bg-sage/10 font-bold font-sans text-midnight text-[11px]">
+                      <td colSpan={4} className="py-2 px-4 uppercase tracking-wider font-mono">Current Liabilities</td>
+                    </tr>
                     {bs.currentLiabilities.map((item) => (
                       <tr key={item.id} className={item.isSubtotal ? "bg-sage/20 font-bold" : "hover:bg-porcelain transition-colors"}>
                         <td className="py-2 px-4 font-sans text-midnight">{item.name}</td>
                         <td className="py-2 px-3 text-right text-ink-secondary">{formatBillion(item.fy2025)}</td>
                         <td className="py-2 px-3 text-right font-bold text-midnight">{formatBillion(item.fy2026)}</td>
-                        <td className="py-2 px-4 text-right font-semibold text-midnight">
-                          {formatPercent(((item.fy2026 - item.fy2025) / item.fy2025) * 100)}
-                        </td>
+                        <td className="py-2 px-4 text-right">{renderVarianceCell(item.fy2025, item.fy2026, true)}</td>
                       </tr>
                     ))}
+
+                    <tr className="bg-sage/30 font-bold">
+                      <td className="py-2 px-4 font-sans text-midnight">{bs.totalLiabilities.name}</td>
+                      <td className="py-2 px-3 text-right text-ink-secondary">{formatBillion(bs.totalLiabilities.fy2025)}</td>
+                      <td className="py-2 px-3 text-right text-midnight">{formatBillion(bs.totalLiabilities.fy2026)}</td>
+                      <td className="py-2 px-4 text-right">{renderVarianceCell(bs.totalLiabilities.fy2025, bs.totalLiabilities.fy2026, true)}</td>
+                    </tr>
+
+                    <tr style={{ backgroundColor: '#233449', color: '#F5F6F2' }} className="font-bold">
+                      <td className="py-2.5 px-4 font-sans text-white">{bs.totalEquityAndLiabilities.name}</td>
+                      <td className="py-2.5 px-3 text-right text-sage-light">{formatBillion(bs.totalEquityAndLiabilities.fy2025)}</td>
+                      <td className="py-2.5 px-3 text-right text-white">{formatBillion(bs.totalEquityAndLiabilities.fy2026)}</td>
+                      <td className="py-2.5 px-4 text-right text-petrol-light">
+                        {formatPercent(((bs.totalEquityAndLiabilities.fy2026 - bs.totalEquityAndLiabilities.fy2025) / bs.totalEquityAndLiabilities.fy2025) * 100)}
+                      </td>
+                    </tr>
                   </>
                 )}
               </tbody>
@@ -223,12 +252,11 @@ export default function Section04BalanceSheet() {
         {/* Right Column: Visual Capital Structure & Analytical Annotations */}
         <div className="lg:col-span-5 space-y-6">
           
-          {/* Capital Structure Chart */}
           <div className="p-6 bg-white rounded-xl border border-border-subtle shadow-subtle space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-border-subtle">
               <h4 className="font-bold text-midnight text-sm uppercase tracking-wider font-cinzel">Capital Structure (PKR Billion)</h4>
               <span className="text-xs font-mono font-bold text-petrol bg-petrol-subtle px-2.5 py-0.5 rounded border border-petrol/20">
-                82% Equity
+                82.01% Equity
               </span>
             </div>
 
@@ -246,7 +274,7 @@ export default function Section04BalanceSheet() {
                             <strong className="block mb-1 text-white">{d.name}</strong>
                             <div>FY25: <span className="font-mono text-sage-light">PKR {d.fy2025} B</span></div>
                             <div>FY26: <span className="font-mono text-petrol-light font-bold">PKR {d.fy2026} B</span></div>
-                            <div className="text-[10px] text-amber-light font-mono mt-1">Capital Proportion: {d.share}</div>
+                            <div className="text-[10px] text-amber-light font-mono mt-1">FY26 Share of Assets: {d.share}</div>
                           </div>
                         );
                       }
@@ -265,26 +293,25 @@ export default function Section04BalanceSheet() {
             </div>
           </div>
 
-          {/* Analytical Annotations with TiltCard */}
           <TiltCard
             title="Balance Sheet Architectural Findings"
-            subtitle="Fortress Solvency vs Circular Debt Concentration"
-            tag="Note 21.1 & Note 35"
+            subtitle="Zero Bank Debt vs Circular Debt Concentration"
+            tag="Notes 9, 16, 21 & 26"
             tagColor="amber"
             theme="white"
           >
             <div className="space-y-3 text-xs leading-relaxed mt-3">
               <div className="p-3 bg-sage/20 rounded-lg border border-border-subtle">
-                <strong className="text-midnight block font-semibold mb-0.5">Fortress Debt-Free Structure:</strong>
+                <strong className="text-midnight block font-semibold mb-0.5">Debt-Free Capital Structure:</strong>
                 <p className="text-ink-secondary">
-                  OGDCL maintains virtually <strong>0.00% bank borrowing</strong>. Total liabilities consist exclusively of deferred tax (PKR 73.01B), decommissioning provisions (PKR 60.72B), and operational trade payables (PKR 150.89B).
+                  OGDCL carries <strong>zero bank borrowings</strong>; only a PKR 2.02B joint-operation lease liability (Note 9, p. 338) exists. Liabilities comprise deferred tax (73.01B), decommissioning (60.72B), employee medical/leave benefits (46.06B), and payables (150.89B).
                 </p>
               </div>
 
               <div className="p-3 bg-amber-subtle/50 rounded-lg border border-amber/20">
-                <strong className="text-midnight block font-semibold mb-0.5">Circular Debt Asset Concentration:</strong>
+                <strong className="text-midnight block font-semibold mb-0.5">Circular Debt & PHL Settlement:</strong>
                 <p className="text-ink-secondary">
-                  Trade receivables represent <strong>32.1% of total balance sheet assets</strong>, with PKR 508.17B overdue from SNGPL & SSGCL. SECP's deferral of IFRS 9 ECL until December 2026 protects reported equity from substantial non-cash impairment charges.
+                  Trade debts represent <strong>32.10% of total assets</strong> (PKR 594.85B), with PKR 508.17B overdue (SNGPL 251.44B, SSGCL 241.47B, refineries/power 15.27B). Current investments dropped from 84.52B to 0.40B after Power Holding Ltd (PHL) settled Rs 92.72B TFC mark-up in cash (Note 16.2, p. 356), boosting Other Financial Assets (bank TDRs & mutual funds, Note 26) to PKR 269.92B.
                 </p>
               </div>
             </div>

@@ -38,12 +38,12 @@ export default function Section01Cover({ onExplore }) {
               <span className="w-2 h-2 rounded-full bg-petrol animate-pulse" />
               Institutional Financial Research
             </span>
-            <span className="text-sage-dark hidden sm:inline">PSX: OGDC • LSE: OGDC • ADR: OGDCY</span>
+            <span className="text-sage-dark hidden sm:inline">PSX: OGDC • LSE: OGDC (GDS)</span>
           </div>
           <div className="flex items-center gap-3 text-[11px] text-sage-dark">
             <span className="text-sage">ANNUAL REVIEW FY2025–FY2026</span>
             <span>•</span>
-            <span>AUDITED CONSOLIDATED STATEMENTS</span>
+            <span>AUDITED CONSOLIDATED STATEMENTS (AR2026 pp. 308–313)</span>
           </div>
         </div>
 
@@ -51,7 +51,7 @@ export default function Section01Cover({ onExplore }) {
         <div className="my-auto py-8 md:py-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-midnight-light/40 text-sage-light text-xs font-mono font-medium tracking-wider uppercase border border-midnight-light/60">
             <Building2 className="w-3.5 h-3.5 text-amber" />
-            <span>74.97% Government of Pakistan • National Flagship E&P</span>
+            <span>74.97% GoP Holding (85.02% Post-8 July 2026) • National Flagship E&P</span>
           </div>
 
           <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-white font-cinzel leading-none mb-4 drop-shadow-lg">
@@ -84,10 +84,10 @@ export default function Section01Cover({ onExplore }) {
         {/* Bottom Core Metric Ribbon */}
         <div className="pt-6 border-t border-midnight-light/40 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 bg-midnight-dark/60 p-5 rounded-xl backdrop-blur-sm border border-midnight-light/20">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-sage-dark block mb-1">FY2026 Gross Revenue</span>
+            <span className="text-[10px] font-mono uppercase tracking-wider text-sage-dark block mb-1">FY2026 Net Revenue</span>
             <span className="text-2xl md:text-3xl font-mono font-bold text-white block">PKR 449.19 B</span>
             <span className="text-xs font-mono text-petrol-light font-semibold inline-flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5" /> +11.97% YoY Variance
+              <TrendingUp className="w-3.5 h-3.5" /> +11.97% YoY (Gross: 500.10 B)
             </span>
           </div>
 

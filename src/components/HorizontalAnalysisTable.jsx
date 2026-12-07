@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { calculateHorizontalAnalysis, formatBillion, formatPercent } from '../data/financialData';
-import { ArrowUpDown, Filter, Sparkles } from 'lucide-react';
+import { ArrowUpDown, Sparkles } from 'lucide-react';
 
 export default function HorizontalAnalysisTable() {
   const [filter, setFilter] = useState("all");
@@ -16,7 +16,9 @@ export default function HorizontalAnalysisTable() {
 
   const sorted = [...filtered].sort((a, b) => {
     if (sortField === "pct") {
-      return sortAsc ? a.pctChange - b.pctChange : b.pctChange - a.pctChange;
+      const av = a.pctChange ?? (sortAsc ? Infinity : -Infinity);
+      const bv = b.pctChange ?? (sortAsc ? Infinity : -Infinity);
+      return sortAsc ? av - bv : bv - av;
     }
     if (sortField === "abs") {
       return sortAsc ? a.absChange - b.absChange : b.absChange - a.absChange;
@@ -43,7 +45,9 @@ export default function HorizontalAnalysisTable() {
         <div>
           <span className="text-xs font-mono uppercase tracking-widest text-petrol font-bold">Comparative Mathematics</span>
           <h3 className="text-lg md:text-xl font-bold text-midnight tracking-tight font-cinzel">Horizontal Analysis (FY2025 vs FY2026)</h3>
-          <p className="text-xs text-ink-secondary mt-0.5 font-mono">Calculated using: <span className="bg-white px-2 py-0.5 rounded border border-border-subtle text-midnight">Δ% = ((FY26 − FY25) ÷ |FY25|) × 100</span></p>
+          <p className="text-xs text-ink-secondary mt-0.5 font-mono">
+            Formula: <span className="bg-white px-2 py-0.5 rounded border border-border-subtle text-midnight">Δ% = ((FY26 − FY25) ÷ |FY25|) × 100</span> (Expenses shown as positive cost magnitudes)
+          </p>
         </div>
 
         {/* Filter Pills */}
@@ -52,9 +56,10 @@ export default function HorizontalAnalysisTable() {
             <button
               key={type}
               onClick={() => setFilter(type)}
+              style={filter === type ? { backgroundColor: '#233449', color: '#F5F6F2' } : {}}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all capitalize ${
                 filter === type
-                  ? "bg-midnight text-porcelain shadow-sm"
+                  ? "shadow-sm"
                   : "text-ink-secondary hover:text-midnight hover:bg-sage/20"
               }`}
             >
@@ -65,7 +70,7 @@ export default function HorizontalAnalysisTable() {
       </div>
 
       {/* Table Body */}
-      <div className="overflow-x-auto max-h-[520px]">
+      <div className="overflow-x-auto max-h-[540px]">
         <table className="w-full text-left text-xs md:text-sm">
           <thead className="bg-sage/40 border-b border-border-subtle text-ink-secondary font-semibold uppercase tracking-wider text-[11px] sticky top-0 z-10 backdrop-blur-sm">
             <tr>
@@ -91,9 +96,14 @@ export default function HorizontalAnalysisTable() {
           </thead>
           <tbody className="divide-y divide-border-subtle/50 font-mono">
             {sorted.map((row, idx) => {
-              const isPat = row.name.includes("PAT") || row.name.includes("Profit for the Year");
+              const isPat = row.name.includes("PAT");
               const isPbt = row.name.includes("PBT");
-              const isPositive = row.pctChange > 0;
+              const badgeClass =
+                row.isFavorable === true
+                  ? "bg-petrol-subtle text-petrol-dark border border-petrol/20"
+                  : row.isFavorable === false
+                  ? "bg-amber-subtle text-amber-dark border border-amber/30"
+                  : "bg-sage/30 text-ink-secondary border border-border-subtle";
 
               return (
                 <tr 
@@ -118,21 +128,15 @@ export default function HorizontalAnalysisTable() {
                     {row.isPerShare ? `PKR ${row.fy2026.toFixed(2)}` : formatBillion(row.fy2026)}
                   </td>
                   <td className="py-3 px-4 text-right text-xs">
-                    <span className={row.absChange > 0 ? "text-petrol font-semibold" : row.absChange < 0 ? "text-amber-dark font-semibold" : "text-ink-secondary"}>
+                    <span className={row.isFavorable === true ? "text-petrol font-semibold" : row.isFavorable === false ? "text-amber-dark font-semibold" : "text-ink-secondary"}>
                       {row.isPerShare 
                         ? (row.absChange > 0 ? `+${row.absChange.toFixed(2)}` : row.absChange.toFixed(2)) 
                         : (row.absChange > 0 ? `+${formatBillion(row.absChange)}` : formatBillion(row.absChange))}
                     </span>
                   </td>
                   <td className="py-3 px-4 md:px-6 text-right">
-                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                      isPositive
-                        ? "bg-petrol-subtle text-petrol-dark border border-petrol/20"
-                        : row.pctChange < 0
-                        ? "bg-amber-subtle text-amber-dark border border-amber/30"
-                        : "bg-sage/30 text-ink-secondary"
-                    }`}>
-                      {formatPercent(row.pctChange)}
+                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeClass}`}>
+                      {row.pctChange === null ? "N/A (Base = 0)" : formatPercent(row.pctChange)}
                     </span>
                   </td>
                 </tr>
@@ -145,12 +149,12 @@ export default function HorizontalAnalysisTable() {
       {/* Analytical Callout Footer */}
       <div className="p-4 md:p-5 bg-sage/20 border-t border-border-subtle flex flex-col md:flex-row items-start md:items-center justify-between text-xs text-ink-secondary gap-3">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-petrol"></span>
-          <span>Significant Expansion: PAT (+42.65%), Other Financial Assets (+76.76%), PPE (+36.48%)</span>
+          <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#397875' }}></span>
+          <span>Favorable Movements: PAT (+42.65%), Taxation (−84.68% Super Tax reversal), Other Financial Assets (+76.76%), PPE (+36.48%)</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-amber"></span>
-          <span>Noteworthy Contraction: Taxation (-84.68% Super Tax reversal), PBT (-7.22%)</span>
+          <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#C58B4A' }}></span>
+          <span>Headwinds: Finance & Other Income (−33.53%), Exploration (+53.36%), OPEX (+22.88%), PBT (−7.23%)</span>
         </div>
       </div>
     </div>

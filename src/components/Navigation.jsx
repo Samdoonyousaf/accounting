@@ -7,7 +7,8 @@ import {
   Menu, 
   X, 
   ArrowRight,
-  Layers
+  Layers,
+  Download
 } from 'lucide-react';
 
 export const SECTIONS = [
@@ -30,6 +31,7 @@ export default function Navigation({
   onNext,
   isFullscreen,
   onToggleFullscreen,
+  onDownloadPdf,
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const activeIndex = SECTIONS.findIndex((s) => s.id === currentSection);
@@ -76,6 +78,17 @@ export default function Navigation({
 
         {/* Right: Controls & Index Trigger */}
         <div className="flex items-center gap-2">
+          {onDownloadPdf && (
+            <button
+              onClick={onDownloadPdf}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded text-sage hover:text-white hover:bg-midnight-light border border-midnight-light/50 transition-colors text-xs font-mono"
+              title="Download Whole Presentation as PDF"
+            >
+              <Download className="w-3.5 h-3.5 text-amber-light" />
+              <span className="hidden md:inline">Download PDF</span>
+            </button>
+          )}
+
           <button
             onClick={onToggleFullscreen}
             className="p-1.5 rounded text-sage hover:text-white hover:bg-midnight-light transition-colors"

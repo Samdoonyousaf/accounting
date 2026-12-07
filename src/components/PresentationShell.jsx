@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Navigation, { SECTIONS } from './Navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export default function PresentationShell({ children, currentSection, onSectionChange }) {
+export default function PresentationShell({ children, currentSection, onSectionChange, onDownloadPdf }) {
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const activeIndex = SECTIONS.findIndex((s) => s.id === currentSection);
@@ -79,6 +79,7 @@ export default function PresentationShell({ children, currentSection, onSectionC
         onNext={handleNext}
         isFullscreen={isFullscreen}
         onToggleFullscreen={toggleFullscreen}
+        onDownloadPdf={onDownloadPdf}
       />
 
       {/* Main Slide Presentation Stage: with precise padding so zero content overlaps */}

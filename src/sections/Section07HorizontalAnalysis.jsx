@@ -2,7 +2,7 @@ import React from 'react';
 import HorizontalAnalysisTable from '../components/HorizontalAnalysisTable';
 import SourceReference from '../components/SourceReference';
 import TiltCard from '../components/TiltCard';
-import { HelpCircle, TrendingUp, TrendingDown, Layers } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
 
 export default function Section07HorizontalAnalysis() {
   return (
@@ -18,11 +18,11 @@ export default function Section07HorizontalAnalysis() {
             What Changed Between the Two Years?
           </h2>
           <p className="text-base text-ink-secondary mt-2 max-w-2xl font-light">
-            Programmatic comparative analysis measuring line-by-line financial statement movements across FY2025 and FY2026.
+            Programmatic comparative analysis measuring line-by-line consolidated financial statement movements across FY2025 and FY2026.
           </p>
         </div>
         <div>
-          <SourceReference report="OGDCL Annual Reports 2025 & 2026" page="156–158" note="Horizontal Variance Engine" />
+          <SourceReference report="OGDCL Annual Reports 2025 & 2026" page="AR26: 308–311 • AR25: 264–266" note="Consolidated Horizontal Engine" />
         </div>
       </div>
 
@@ -30,7 +30,7 @@ export default function Section07HorizontalAnalysis() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <TiltCard
           title="Other Financial Assets"
-          subtitle="Asset Expansion Leader"
+          subtitle="Liquid Deployment Leader (Note 26)"
           tag="+76.76% YoY"
           tagColor="petrol"
           theme="white"
@@ -38,14 +38,14 @@ export default function Section07HorizontalAnalysis() {
           <div className="mt-2 space-y-2">
             <span className="text-2xl font-mono font-bold text-midnight block">PKR 269.92 B</span>
             <p className="text-xs text-ink-secondary leading-relaxed">
-              Jumped by +PKR 117.21 Billion from PKR 152.71B as excess operational liquidity was redeployed into sovereign Treasury bills and high-yield term deposits.
+              Expanded by +PKR 117.21 Billion from PKR 152.71B after PHL TFC settlement (Note 16.2), deploying proceeds into bank Term Deposit Receipts (Rs 228.98B) and NIT/mutual funds (Rs 40.94B).
             </p>
           </div>
         </TiltCard>
 
         <TiltCard
           title="Net Profit (PAT)"
-          subtitle="Net Earnings Surge"
+          subtitle="Consolidated Net Earnings Surge"
           tag="+42.65% YoY"
           tagColor="petrol"
           theme="white"
@@ -53,14 +53,14 @@ export default function Section07HorizontalAnalysis() {
           <div className="mt-2 space-y-2">
             <span className="text-2xl font-mono font-bold text-petrol block">PKR 242.37 B</span>
             <p className="text-xs text-ink-secondary leading-relaxed">
-              Accelerated by +PKR 72.47 Billion from PKR 169.90B, unlocking historic high EPS of PKR 56.35 vs PKR 39.50 in FY25 due to judicial tax relief.
+              Accelerated by +PKR 72.47 Billion from PKR 169.90B (raising EPS from PKR 39.50 to PKR 56.35), propelled by the PKR 50.76B prior-year Super Tax reversal.
             </p>
           </div>
         </TiltCard>
 
         <TiltCard
           title="Exploration Expenditure"
-          subtitle="Exploration Acceleration"
+          subtitle="Drilling & Prospecting Surge (Note 31)"
           tag="+53.36% YoY"
           tagColor="amber"
           theme="white"
@@ -68,7 +68,7 @@ export default function Section07HorizontalAnalysis() {
           <div className="mt-2 space-y-2">
             <span className="text-2xl font-mono font-bold text-midnight block">PKR 28.78 B</span>
             <p className="text-xs text-ink-secondary leading-relaxed">
-              Expanded by +PKR 10.01 Billion, including PKR 6.16B in dry well write-offs as exploratory drilling was intensified across prospective concessions.
+              Expanded by +PKR 10.01 Billion from PKR 18.77B, reflecting PKR 6.16B in dry/abandoned wells and PKR 22.62B in geological & prospecting outlays (58,333m drilled).
             </p>
           </div>
         </TiltCard>
@@ -81,10 +81,8 @@ export default function Section07HorizontalAnalysis() {
       <div className="p-5 rounded-xl bg-sage/30 border border-border-subtle flex items-start gap-3 text-xs text-ink-secondary leading-relaxed">
         <HelpCircle className="w-5 h-5 text-petrol shrink-0 mt-0.5" />
         <div>
-          <strong className="text-midnight font-semibold block mb-0.5">Methodology & Base Note:</strong>
-          Horizontal variance calculates relative percentage change using the absolute value of the base period: 
-          <code className="font-mono bg-white px-2 py-0.5 rounded border border-border-subtle mx-1 text-midnight">Δ% = ((FY2026 − FY2025) ÷ |FY2025|) × 100</code>.
-          For items transitioning from zero (such as Final Taxes/Levies of PKR 21.63M in FY26 vs PKR 0 in FY25), standard mathematical percentage change is undefined; absolute currency variance is reported instead.
+          <strong className="text-midnight font-semibold block mb-0.5">Methodology, Expense Polarity & Zero-Base Disclosure:</strong>
+          Horizontal percentage change uses <code className="font-mono bg-white px-2 py-0.5 rounded border border-border-subtle mx-1 text-midnight">Δ% = ((FY2026 − FY2025) ÷ |FY2025|) × 100</code> with expenses evaluated as positive cost magnitudes so cost increases show as positive % changes and tax reductions show as negative % changes (matching AR2026 p. 81). For items transitioning from zero (Final Taxes - Levies under IFRIC 21: PKR 21.63M in FY26 vs PKR 0 in FY25, Note 34), percentage change is mathematically undefined and displayed as <code className="font-mono">N/A (Base = 0)</code>.
         </div>
       </div>
 

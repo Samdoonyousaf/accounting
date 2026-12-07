@@ -99,3 +99,48 @@
 .border-petrol { border-color: #397875 !important; }
 .border-sage { border-color: #DCE7E1 !important; }
 .border-amber { border-color: #C58B4A !important; }
+
+/* Print / Full Presentation PDF Export Styles */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background-color: #F5F6F2 !important;
+    overflow: visible !important;
+  }
+
+  header, footer, .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .print-section-break {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-section-break:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Expand scrollable financial tables so every row is included in the PDF */
+  .overflow-x-auto,
+  .max-h-\[520px\],
+  .max-h-\[540px\] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
