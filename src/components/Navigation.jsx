@@ -47,19 +47,19 @@ export default function Navigation({
 
   return (
     <>
-      {/* Top Editorial Header Bar in Deep Olive */}
-      <header className="no-print fixed top-0 inset-x-0 z-40 h-14 bg-olive border-b border-olive-dark px-6 md:px-12 flex items-center justify-between text-cream">
+      {/* Top Editorial Header Bar in Midnight Navy */}
+      <header className="no-print fixed top-0 inset-x-0 z-40 h-14 bg-midnight/95 backdrop-blur-md border-b border-midnight-light/40 px-6 md:px-12 flex items-center justify-between text-porcelain">
         {/* Left: Brand Identity */}
         <div
           className="flex items-center gap-3 cursor-pointer"
           onClick={() => onSelectSection('s01')}
         >
-          <div className="w-7 h-7 rounded bg-cream text-olive flex items-center justify-center font-serif font-black text-xs tracking-wider">
+          <div className="w-7 h-7 rounded bg-petrol text-white flex items-center justify-center font-cinzel font-black text-xs tracking-wider shadow-sm">
             OG
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="font-bold text-cream text-sm tracking-tight font-serif">OGDCL</span>
-            <span className="text-[11px] text-beige font-mono hidden sm:inline">
+            <span className="font-bold text-white text-sm tracking-tight font-cinzel">OGDCL</span>
+            <span className="text-[11px] text-sage-dark font-mono hidden sm:inline">
               | FINANCIAL ANALYSIS FY2025–FY2026
             </span>
           </div>
@@ -67,13 +67,13 @@ export default function Navigation({
 
         {/* Center: Active Slide & Presenter Badge */}
         <div className="hidden lg:flex items-center gap-2.5">
-          <span className="font-mono text-[11px] font-bold text-olive bg-beige px-2.5 py-0.5 rounded">
+          <span className="font-mono text-[11px] font-bold text-amber-light bg-midnight-dark px-2.5 py-0.5 rounded border border-midnight-light/40">
             {active.presenter}
           </span>
-          <span className="font-mono text-xs text-beige">
+          <span className="font-mono text-xs text-sage-dark">
             {active.num} / {SECTIONS.length}
           </span>
-          <span className="text-xs font-semibold text-cream uppercase tracking-wider font-serif">
+          <span className="text-xs font-semibold text-white uppercase tracking-wider font-cinzel">
             {active.title}
           </span>
         </div>
@@ -83,17 +83,17 @@ export default function Navigation({
           {onDownloadPdf && (
             <button
               onClick={onDownloadPdf}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded text-cream hover:bg-olive-dark border border-olive-muted/50 transition-colors text-xs font-mono"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded text-sage hover:text-white hover:bg-midnight-light border border-midnight-light/50 transition-colors text-xs font-mono"
               title="Download Whole Presentation as PDF"
             >
-              <Download className="w-3.5 h-3.5 text-beige" />
+              <Download className="w-3.5 h-3.5 text-amber-light" />
               <span className="hidden md:inline">Download PDF</span>
             </button>
           )}
 
           <button
             onClick={onToggleFullscreen}
-            className="p-1.5 rounded text-beige hover:text-cream hover:bg-olive-dark transition-colors"
+            className="p-1.5 rounded text-sage hover:text-white hover:bg-midnight-light transition-colors"
             title={isFullscreen ? 'Exit Fullscreen (F)' : 'Enter Fullscreen (F)'}
             aria-label="Toggle Fullscreen"
           >
@@ -102,7 +102,7 @@ export default function Navigation({
 
           <button
             onClick={() => setDrawerOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-cream text-olive hover:bg-beige transition-colors text-xs font-mono font-bold"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-petrol text-white hover:bg-petrol-light transition-colors text-xs font-mono font-bold"
           >
             <Menu className="w-3.5 h-3.5" />
             <span>Slides</span>
@@ -111,7 +111,7 @@ export default function Navigation({
       </header>
 
       {/* Slide Navigation Footer Bar */}
-      <footer className="no-print fixed bottom-0 inset-x-0 z-40 h-14 bg-cream/95 backdrop-blur-sm border-t border-beige-300 px-6 md:px-12 flex items-center justify-between text-olive">
+      <footer className="no-print fixed bottom-0 inset-x-0 z-40 h-14 bg-porcelain/95 backdrop-blur-sm border-t border-border-subtle px-6 md:px-12 flex items-center justify-between text-midnight">
         {/* Slide Progress Dots */}
         <div className="flex items-center gap-1.5 overflow-x-auto max-w-[55%]">
           {SECTIONS.map((s) => {
@@ -122,7 +122,7 @@ export default function Navigation({
                 onClick={() => onSelectSection(s.id)}
                 title={`${s.num}. ${s.title} (${s.presenter})`}
                 className={`h-2 rounded-full transition-all ${
-                  isActive ? 'w-7 bg-olive' : 'w-2 bg-beige-300 hover:bg-olive-muted'
+                  isActive ? 'w-7 bg-petrol' : 'w-2 bg-sage-dark hover:bg-midnight-light'
                 }`}
               />
             );
@@ -131,13 +131,13 @@ export default function Navigation({
 
         {/* Prev / Next Controls */}
         <div className="flex items-center gap-2">
-          <span className="hidden sm:inline font-mono text-xs text-olive-muted mr-2">
+          <span className="hidden sm:inline font-mono text-xs text-ink-secondary mr-2">
             Slide {activeIndex + 1} of {SECTIONS.length}
           </span>
           <button
             onClick={onPrev}
             disabled={activeIndex === 0}
-            className="flex items-center gap-1 px-3 py-1.5 rounded border border-beige-300 text-xs font-semibold text-olive hover:bg-beige disabled:opacity-40 disabled:pointer-events-none transition-colors"
+            className="flex items-center gap-1 px-3 py-1.5 rounded border border-border-subtle bg-white text-xs font-semibold text-midnight hover:bg-sage-light disabled:opacity-40 disabled:pointer-events-none transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Prev</span>
@@ -145,7 +145,7 @@ export default function Navigation({
           <button
             onClick={onNext}
             disabled={activeIndex === SECTIONS.length - 1}
-            className="flex items-center gap-1 px-3 py-1.5 rounded bg-olive text-cream text-xs font-semibold hover:bg-olive-dark disabled:opacity-40 disabled:pointer-events-none transition-colors"
+            className="flex items-center gap-1 px-3 py-1.5 rounded bg-midnight text-white text-xs font-semibold hover:bg-midnight-light disabled:opacity-40 disabled:pointer-events-none transition-colors"
           >
             <span>Next</span>
             <ChevronRight className="w-4 h-4" />
@@ -157,23 +157,23 @@ export default function Navigation({
       {drawerOpen && (
         <div className="no-print fixed inset-0 z-50 flex justify-end">
           <div
-            className="fixed inset-0 bg-olive-dark/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-midnight-deep/50 backdrop-blur-xs"
             onClick={() => setDrawerOpen(false)}
           />
-          <aside className="relative z-10 w-full max-w-md bg-cream border-l border-beige-300 h-full overflow-y-auto p-6 flex flex-col justify-between">
+          <aside className="relative z-10 w-full max-w-md bg-porcelain border-l border-border-subtle h-full overflow-y-auto p-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-beige-300">
+              <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-olive-muted">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-petrol font-bold">
                     Presentation Directory
                   </p>
-                  <h2 className="font-serif text-xl font-bold text-olive">
+                  <h2 className="font-cinzel text-xl font-bold text-midnight">
                     OGDCL FY2025–FY2026
                   </h2>
                 </div>
                 <button
                   onClick={() => setDrawerOpen(false)}
-                  className="p-2 rounded hover:bg-beige text-olive"
+                  className="p-2 rounded hover:bg-sage-light text-midnight"
                   aria-label="Close directory"
                 >
                   <X className="w-5 h-5" />
@@ -192,8 +192,8 @@ export default function Navigation({
                       }}
                       className={`w-full text-left p-3 rounded-lg border transition-colors flex items-center justify-between ${
                         isActive
-                          ? 'bg-olive text-cream border-olive'
-                          : 'bg-beige/40 text-olive border-beige-300 hover:bg-beige'
+                          ? 'bg-midnight text-white border-midnight'
+                          : 'bg-white text-midnight border-border-subtle hover:bg-sage-light'
                       }`}
                     >
                       <div>
@@ -201,16 +201,18 @@ export default function Navigation({
                           <span className="font-mono text-xs font-bold opacity-75">{s.num}</span>
                           <span
                             className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                              isActive ? 'bg-cream text-olive' : 'bg-beige text-olive-muted'
+                              isActive
+                                ? 'bg-petrol text-white'
+                                : 'bg-sage text-midnight'
                             }`}
                           >
                             {s.presenter}
                           </span>
                         </div>
-                        <p className="font-serif font-bold text-sm mt-1">{s.title}</p>
+                        <p className="font-cinzel font-bold text-sm mt-1">{s.title}</p>
                         <p
                           className={`text-xs ${
-                            isActive ? 'text-beige' : 'text-olive-muted'
+                            isActive ? 'text-sage' : 'text-ink-secondary'
                           }`}
                         >
                           {s.subtitle}
@@ -223,7 +225,7 @@ export default function Navigation({
               </div>
             </div>
 
-            <div className="pt-4 mt-6 border-t border-beige-300 text-xs text-olive-muted font-mono">
+            <div className="pt-4 mt-6 border-t border-border-subtle text-xs text-ink-secondary font-mono">
               Consolidated Financial Statements • Units: PKR &apos;000 / Billion
             </div>
           </aside>

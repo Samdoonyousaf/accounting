@@ -6,7 +6,6 @@ export default function Section06ChangesInEquity() {
   const { equityMovement, cashFlowSummary, balanceSheet } = RAW_FINANCIAL_DATA;
   const unapp = balanceSheet.equity.find((i) => i.id === 'unapp_prof');
 
-  // Exact verified SOCIE Unappropriated Profit reconciliation (AR2026 p. 312)
   const retainedEarningsWalk = [
     { label: 'Opening Unappropriated Profit (1 Jul 2025)', value: unapp.fy2025, sign: '' },
     { label: 'Add: Profit After Tax for FY2026', value: equityMovement.fy2026.profitForYear, sign: '+' },
@@ -27,16 +26,16 @@ export default function Section06ChangesInEquity() {
   return (
     <section className="max-w-7xl mx-auto px-6 md:px-10 py-4 space-y-5">
       {/* Slide Header */}
-      <div className="border-b border-beige-300 pb-3 flex flex-wrap items-end justify-between gap-2">
+      <div className="border-b border-border-subtle pb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <span className="font-mono text-[11px] uppercase tracking-wider bg-beige text-olive px-2.5 py-0.5 rounded font-bold">
+          <span className="font-mono text-[11px] uppercase tracking-wider bg-petrol text-white px-2.5 py-0.5 rounded font-bold">
             Presenter 2 • Slide 06
           </span>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-olive mt-1">
+          <h2 className="font-cinzel text-3xl md:text-4xl font-bold text-midnight mt-1">
             Retained Earnings &amp; Cash Flow Summary
           </h2>
         </div>
-        <p className="text-xs font-mono text-olive-muted">
+        <p className="text-xs font-mono text-ink-secondary">
           Statement of Changes in Equity &amp; Cash Flows (FY2026)
         </p>
       </div>
@@ -44,35 +43,35 @@ export default function Section06ChangesInEquity() {
       {/* Two-Column Clean Tables */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Retained Earnings Reconciliation */}
-        <div className="lg:col-span-7 bg-cream border border-beige-300 rounded-xl overflow-hidden flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-white border border-border-subtle rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between">
           <div>
-            <div className="bg-olive text-cream px-5 py-3 flex items-center justify-between">
-              <h3 className="font-serif font-bold text-base">
+            <div className="bg-midnight text-white px-5 py-3 flex items-center justify-between">
+              <h3 className="font-cinzel font-bold text-base">
                 Unappropriated Profit (Retained Earnings) Walk
               </h3>
-              <span className="font-mono text-xs text-beige">FY2026</span>
+              <span className="font-mono text-xs text-amber-light">FY2026</span>
             </div>
             <table className="w-full text-xs sm:text-sm border-collapse">
               <thead>
-                <tr className="border-b border-beige-300 bg-beige/40 font-mono text-[11px] text-olive-muted">
+                <tr className="border-b border-border-subtle bg-sage-light font-mono text-[11px] text-ink-secondary">
                   <th className="py-2.5 px-4 text-left">Equity Component</th>
                   <th className="py-2.5 px-4 text-right">PKR &apos;000</th>
                   <th className="py-2.5 px-4 text-right">PKR Billion</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-beige-300">
+              <tbody className="divide-y divide-border-subtle">
                 {retainedEarningsWalk.map((row) => (
                   <tr
                     key={row.label}
-                    className={row.isTotal ? 'bg-beige/65 font-bold text-olive' : 'text-olive'}
+                    className={row.isTotal ? 'bg-sage-light font-bold text-midnight' : 'text-ink-primary'}
                   >
                     <td className="py-2.5 px-4">{row.label}</td>
                     <td
                       className={`py-2.5 px-4 text-right font-mono ${
                         !row.isTotal && row.value < 0
-                          ? 'text-finance-negative'
+                          ? 'text-rose-700'
                           : !row.isTotal && row.sign === '+'
-                          ? 'text-finance-positive'
+                          ? 'text-emerald-700'
                           : ''
                       }`}
                     >
@@ -86,7 +85,7 @@ export default function Section06ChangesInEquity() {
               </tbody>
             </table>
           </div>
-          <div className="p-4 bg-beige/30 border-t border-beige-300 text-xs text-olive">
+          <div className="p-4 bg-porcelain border-t border-border-subtle text-xs text-ink-primary">
             <strong>Key Insight:</strong> Retained earnings grew <strong>+13.37%</strong> (PKR{' '}
             {formatBillion(unapp.fy2025)} → PKR {formatBillion(unapp.fy2026)}), representing{' '}
             <strong>94.85%</strong> of Total Equity (PKR 1,519.55B).
@@ -94,25 +93,25 @@ export default function Section06ChangesInEquity() {
         </div>
 
         {/* Cash Flow Summary */}
-        <div className="lg:col-span-5 bg-cream border border-beige-300 rounded-xl overflow-hidden flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-white border border-border-subtle rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between">
           <div>
-            <div className="bg-olive text-cream px-5 py-3 flex items-center justify-between">
-              <h3 className="font-serif font-bold text-base">Consolidated Cash Flow Summary</h3>
-              <span className="font-mono text-xs text-beige">PKR Billion</span>
+            <div className="bg-midnight text-white px-5 py-3 flex items-center justify-between">
+              <h3 className="font-cinzel font-bold text-base">Consolidated Cash Flow Summary</h3>
+              <span className="font-mono text-xs text-amber-light">PKR Billion</span>
             </div>
             <table className="w-full text-xs sm:text-sm border-collapse">
               <thead>
-                <tr className="border-b border-beige-300 bg-beige/40 font-mono text-[11px] text-olive-muted">
+                <tr className="border-b border-border-subtle bg-sage-light font-mono text-[11px] text-ink-secondary">
                   <th className="py-2.5 px-4 text-left">Cash Flow Category</th>
                   <th className="py-2.5 px-4 text-right">FY2025</th>
                   <th className="py-2.5 px-4 text-right">FY2026</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-beige-300">
+              <tbody className="divide-y divide-border-subtle">
                 {cashFlowItems.map((item) => (
                   <tr
                     key={item.label}
-                    className={item.isTotal ? 'bg-beige/65 font-bold text-olive' : 'text-olive'}
+                    className={item.isTotal ? 'bg-sage-light font-bold text-midnight' : 'text-ink-primary'}
                   >
                     <td className="py-2.5 px-4">{item.label}</td>
                     <td className="py-2.5 px-4 text-right font-mono">{formatBillion(item.fy25)}</td>
@@ -123,10 +122,11 @@ export default function Section06ChangesInEquity() {
             </table>
           </div>
 
-          <div className="p-4 space-y-2 bg-beige/30 border-t border-beige-300 text-xs text-olive">
+          <div className="p-4 space-y-2 bg-porcelain border-t border-border-subtle text-xs text-ink-primary">
             <p>
               <strong>Operating Cash Surge:</strong> OCF nearly quadrupled from{' '}
-              <strong>PKR 40.83B</strong> to <strong>PKR 160.55B</strong> due to improved gas/oil collections.
+              <strong className="text-petrol">PKR 40.83B</strong> to{' '}
+              <strong className="text-petrol">PKR 160.55B</strong> due to improved gas/oil collections.
             </p>
             <p>
               <strong>Investing &amp; Capex:</strong> Capital expenditure of{' '}

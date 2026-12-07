@@ -40,49 +40,49 @@ export default function Section09FinancialFindings() {
   return (
     <section className="max-w-7xl mx-auto px-6 md:px-10 py-4 space-y-5">
       {/* Slide Header */}
-      <div className="border-b border-beige-300 pb-3 flex flex-wrap items-end justify-between gap-2">
+      <div className="border-b border-border-subtle pb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <span className="font-mono text-[11px] uppercase tracking-wider bg-beige text-olive px-2.5 py-0.5 rounded font-bold">
+          <span className="font-mono text-[11px] uppercase tracking-wider bg-petrol text-white px-2.5 py-0.5 rounded font-bold">
             Presenter 3 • Slide 09
           </span>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-olive mt-1">
+          <h2 className="font-cinzel text-3xl md:text-4xl font-bold text-midnight mt-1">
             Key Financial Ratios &amp; YoY Comparisons
           </h2>
         </div>
-        <p className="text-xs font-mono text-olive-muted">
+        <p className="text-xs font-mono text-ink-secondary">
           8 Essential Ratios • Audited Consolidated Basis
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* 8 Essential Ratios Table */}
-        <div className="lg:col-span-7 bg-cream border border-beige-300 rounded-xl overflow-hidden">
+        <div className="lg:col-span-7 bg-white border border-border-subtle rounded-xl overflow-hidden shadow-subtle">
           <div className="overflow-x-auto">
             <table className="w-full text-xs sm:text-sm border-collapse">
               <thead>
-                <tr className="bg-olive text-cream font-mono text-[11px] uppercase tracking-wider">
+                <tr className="bg-midnight text-white font-mono text-[11px] uppercase tracking-wider">
                   <th className="py-2.5 px-4 text-left">Ratio</th>
                   <th className="py-2.5 px-4 text-right">FY2025</th>
                   <th className="py-2.5 px-4 text-right">FY2026</th>
                   <th className="py-2.5 px-4 text-left">Key Interpretation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-beige-300">
+              <tbody className="divide-y divide-border-subtle">
                 {ratios.map((r) => (
-                  <tr key={r.name} className="hover:bg-beige/25 text-olive">
+                  <tr key={r.name} className="hover:bg-porcelain text-ink-primary">
                     <td className="py-2 px-4">
-                      <p className="font-semibold">{r.name}</p>
-                      <p className="text-[10px] font-mono text-olive-muted">{r.formula}</p>
+                      <p className="font-semibold text-midnight">{r.name}</p>
+                      <p className="text-[10px] font-mono text-ink-secondary">{r.formula}</p>
                     </td>
                     <td className="py-2 px-4 text-right font-mono">
                       {r.fy2025}
                       {r.unit}
                     </td>
-                    <td className="py-2 px-4 text-right font-mono font-bold">
+                    <td className="py-2 px-4 text-right font-mono font-bold text-petrol">
                       {r.fy2026}
                       {r.unit}
                     </td>
-                    <td className="py-2 px-4 text-xs text-olive-muted max-w-xs">
+                    <td className="py-2 px-4 text-xs text-ink-secondary max-w-xs">
                       {r.interpretation}
                     </td>
                   </tr>
@@ -93,35 +93,35 @@ export default function Section09FinancialFindings() {
         </div>
 
         {/* YoY % Change Chart */}
-        <div className="lg:col-span-5 bg-cream border border-beige-300 rounded-xl p-5 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-white border border-border-subtle rounded-xl p-5 shadow-subtle flex flex-col justify-between">
           <div>
-            <h3 className="font-serif text-lg font-bold text-olive mb-1">
+            <h3 className="font-cinzel text-lg font-bold text-midnight mb-1">
               YoY Percentage Shifts (FY2025 → FY2026)
             </h3>
-            <p className="text-xs text-olive-muted mb-3">
+            <p className="text-xs text-ink-secondary mb-3">
               Comparing revenue, cost expansion, pre-tax profit, tax reversal, and net income growth.
             </p>
           </div>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={yoyChangeData} margin={{ top: 10, right: 12, left: 0, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#D9D7B6" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#D8DFDA" vertical={false} />
                 <XAxis
                   dataKey="item"
-                  tick={{ fill: '#545333', fontSize: 10 }}
-                  axisLine={{ stroke: '#878672' }}
+                  tick={{ fill: '#26313B', fontSize: 10 }}
+                  axisLine={{ stroke: '#BCCFC5' }}
                 />
                 <YAxis
-                  tick={{ fill: '#545333', fontSize: 11 }}
-                  axisLine={{ stroke: '#878672' }}
+                  tick={{ fill: '#26313B', fontSize: 11 }}
+                  axisLine={{ stroke: '#BCCFC5' }}
                   unit="%"
                 />
-                <ReferenceLine y={0} stroke="#545333" />
+                <ReferenceLine y={0} stroke="#233449" />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#FDFBD4',
-                    borderColor: '#878672',
-                    color: '#545333',
+                    backgroundColor: '#F5F6F2',
+                    borderColor: '#BCCFC5',
+                    color: '#233449',
                     fontSize: '12px',
                   }}
                   formatter={(value) => [`${value > 0 ? '+' : ''}${value}%`, 'YoY Change']}
@@ -130,7 +130,7 @@ export default function Section09FinancialFindings() {
                   {yoyChangeData.map((entry) => (
                     <Cell
                       key={entry.item}
-                      fill={entry.pct >= 0 ? '#545333' : '#8C3B2B'}
+                      fill={entry.pct >= 0 ? '#397875' : '#C58B4A'}
                     />
                   ))}
                 </Bar>

@@ -33,12 +33,12 @@ export default function Section10ConclusionReferences({ onRestart, onDownloadPdf
   return (
     <section className="max-w-7xl mx-auto px-6 md:px-10 py-4 space-y-5">
       {/* Slide Header */}
-      <div className="border-b border-beige-300 pb-3 flex flex-wrap items-end justify-between gap-2">
+      <div className="border-b border-border-subtle pb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <span className="font-mono text-[11px] uppercase tracking-wider bg-beige text-olive px-2.5 py-0.5 rounded font-bold">
+          <span className="font-mono text-[11px] uppercase tracking-wider bg-petrol text-white px-2.5 py-0.5 rounded font-bold">
             Presenter 3 • Slide 10
           </span>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-olive mt-1">
+          <h2 className="font-cinzel text-3xl md:text-4xl font-bold text-midnight mt-1">
             Conclusion &amp; Official References
           </h2>
         </div>
@@ -46,7 +46,7 @@ export default function Section10ConclusionReferences({ onRestart, onDownloadPdf
           {onDownloadPdf && (
             <button
               onClick={onDownloadPdf}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-olive text-cream hover:bg-olive-dark text-xs font-mono font-bold transition-colors"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-petrol text-white hover:bg-petrol-light text-xs font-mono font-bold transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download PDF</span>
@@ -55,7 +55,7 @@ export default function Section10ConclusionReferences({ onRestart, onDownloadPdf
           {onRestart && (
             <button
               onClick={onRestart}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-beige-300 bg-beige/40 text-olive hover:bg-beige text-xs font-mono font-bold transition-colors"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border-subtle bg-white text-midnight hover:bg-sage-light text-xs font-mono font-bold transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Restart</span>
@@ -68,31 +68,31 @@ export default function Section10ConclusionReferences({ onRestart, onDownloadPdf
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Academic Conclusion */}
         <div className="lg:col-span-7 space-y-3">
-          <h3 className="font-serif text-lg font-bold text-olive flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-olive-muted" />
+          <h3 className="font-cinzel text-lg font-bold text-midnight flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-petrol" />
             <span>Executive &amp; Academic Conclusion</span>
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {conclusions.map((c) => (
               <div
                 key={c.title}
-                className="bg-beige/40 border border-beige-300 rounded-xl p-4"
+                className="bg-white border border-border-subtle rounded-xl p-4 shadow-subtle"
               >
-                <p className="font-serif font-bold text-sm text-olive">{c.title}</p>
-                <p className="text-xs text-olive mt-1.5 leading-relaxed">{c.text}</p>
+                <p className="font-cinzel font-bold text-sm text-midnight">{c.title}</p>
+                <p className="text-xs text-ink-primary mt-1.5 leading-relaxed">{c.text}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Official References */}
-        <div className="lg:col-span-5 bg-cream border border-beige-300 rounded-xl p-5 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-white border border-border-subtle rounded-xl p-5 shadow-subtle flex flex-col justify-between">
           <div>
-            <h3 className="font-serif text-lg font-bold text-olive flex items-center gap-2 mb-3">
-              <BookOpen className="w-5 h-5 text-olive-muted" />
+            <h3 className="font-cinzel text-lg font-bold text-midnight flex items-center gap-2 mb-3">
+              <BookOpen className="w-5 h-5 text-petrol" />
               <span>Audited Source References</span>
             </h3>
-            <ul className="space-y-2.5 text-xs text-olive list-disc pl-4">
+            <ul className="space-y-2.5 text-xs text-ink-primary list-disc pl-4">
               {references.map((ref) => (
                 <li key={ref} className="leading-relaxed">
                   {ref}

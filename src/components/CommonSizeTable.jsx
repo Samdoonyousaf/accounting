@@ -10,8 +10,8 @@ export default function CommonSizeTable({ statementType = 'incomeStatement' }) {
   const baseLabel = statementType === 'incomeStatement' ? 'Net Revenue' : 'Total Assets';
 
   return (
-    <div className="bg-cream border border-beige-300 rounded-xl overflow-hidden">
-      <div className="bg-beige/40 px-4 py-2.5 border-b border-beige-300 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-olive">
+    <div className="bg-white border border-border-subtle rounded-xl overflow-hidden shadow-subtle">
+      <div className="bg-sage-light px-4 py-2.5 border-b border-border-subtle flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-midnight">
         <span>
           Base (100.00%): <strong>{baseLabel}</strong>
         </span>
@@ -21,7 +21,7 @@ export default function CommonSizeTable({ statementType = 'incomeStatement' }) {
       <div className="overflow-x-auto">
         <table className="w-full text-xs sm:text-sm border-collapse">
           <thead>
-            <tr className="bg-olive text-cream font-mono text-[11px] uppercase tracking-wider">
+            <tr className="bg-midnight text-white font-mono text-[11px] uppercase tracking-wider">
               <th className="py-2.5 px-4 text-left">Line Item</th>
               <th className="py-2.5 px-4 text-right">FY2025 (PKR B)</th>
               <th className="py-2.5 px-4 text-right">FY2025 %</th>
@@ -30,7 +30,7 @@ export default function CommonSizeTable({ statementType = 'incomeStatement' }) {
               <th className="py-2.5 px-4 text-right">Shift (bps)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-beige-300">
+          <tbody className="divide-y divide-border-subtle">
             {rows.map((row) => {
               const bpsDiff = Math.round(row.csChange * 100);
               return (
@@ -38,8 +38,8 @@ export default function CommonSizeTable({ statementType = 'incomeStatement' }) {
                   key={row.name}
                   className={
                     row.isBase || row.isSubtotal
-                      ? 'bg-beige/50 font-semibold text-olive'
-                      : 'hover:bg-beige/25 text-olive'
+                      ? 'bg-sage-light font-semibold text-midnight'
+                      : 'hover:bg-porcelain text-ink-primary'
                   }
                 >
                   <td className="py-1.5 px-4">{row.name}</td>
@@ -51,7 +51,7 @@ export default function CommonSizeTable({ statementType = 'incomeStatement' }) {
                   </td>
                   <td
                     className={`py-1.5 px-4 text-right font-mono ${
-                      bpsDiff >= 0 ? 'text-finance-positive' : 'text-finance-negative'
+                      bpsDiff >= 0 ? 'text-emerald-700' : 'text-rose-700'
                     }`}
                   >
                     {bpsDiff >= 0 ? '+' : ''}

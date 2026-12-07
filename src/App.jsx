@@ -73,12 +73,12 @@ export default function App() {
 
   if (isPrinting) {
     return (
-      <div className="bg-cream text-olive min-h-screen">
-        <div className="no-print fixed top-4 right-4 z-50 bg-olive text-cream px-4 py-2.5 rounded-xl shadow-md flex items-center gap-3 text-xs font-mono">
+      <div className="bg-porcelain text-midnight min-h-screen">
+        <div className="no-print fixed top-4 right-4 z-50 bg-midnight text-porcelain px-4 py-2.5 rounded-xl shadow-md flex items-center gap-3 text-xs font-mono">
           <span>Preparing all 11 slides for PDF export...</span>
           <button
             onClick={() => setIsPrinting(false)}
-            className="px-2.5 py-1 rounded bg-cream text-olive font-bold hover:bg-beige"
+            className="px-2.5 py-1 rounded bg-petrol text-white font-bold hover:bg-petrol-light"
           >
             Back to Slides
           </button>

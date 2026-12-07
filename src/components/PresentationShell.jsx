@@ -75,7 +75,7 @@ export default function PresentationShell({
   }, []);
 
   return (
-    <div className="min-h-screen bg-cream text-olive flex flex-col font-sans selection:bg-beige-300 selection:text-olive-dark">
+    <div className="min-h-screen bg-porcelain text-midnight flex flex-col font-sans selection:bg-petrol selection:text-white">
       <Navigation
         currentSection={currentSection}
         onSelectSection={onSectionChange}
@@ -86,7 +86,7 @@ export default function PresentationShell({
         onDownloadPdf={onDownloadPdf}
       />
 
-      <main className="flex-1 pt-20 pb-20 w-full bg-cream">
+      <main className="flex-1 pt-20 pb-20 w-full bg-porcelain">
         <div className="w-full">{children}</div>
       </main>
     </div>
