@@ -17,18 +17,19 @@ Designed in the **Midnight Teal — Porcelain — Sage** visual identity, featur
 
 ---
 
-## 📑 10-Section Structure
+## 📑 11-Slide Three-Presenter Structure
 
-1. **Cinematic Cover:** Hero industrial photography with gradient scrim, institutional research metadata, and 4 core KPI cards.
-2. **Company Profile & Architecture:** Sovereign ownership structure (`74.97%` Government of Pakistan), dual listing (PSX & LSE), 4-stage upstream E&P value chain, and high-resolution facility photography.
-3. **The Energy Landscape:** Off-take client concentration bar chart (ARL, SNGPL, SSGCL), sovereign circular risk breakdown, and audited competitive peer benchmarking (OGDCL, Mari Energies, PPL, POL).
-4. **The Financial Position (Balance Sheet):** Audited Consolidated Statement of Financial Position, statement filter tabs, capital structure chart (82% Equity, 0% bank debt), and `AnimatedMetric` counters.
-5. **The Performance Engine (Income Statement):** Operating PBT contraction (−7.22%) vs. PAT surge (+42.65%), the **PKR 50.76 Billion Super Tax Reversal** (Note 35.1 / FCC Landmark Ruling), and step-by-step Revenue-to-PAT waterfall conversion bridge.
-6. **The Evolution of Shareholders' Equity:** Equity progression bridge from PKR 1,348.24B to PKR 1,519.55B, quarterly dividend stream (Rs 16.00/share; PKR 68.81B total), and self-funded capex policy.
-7. **Horizontal Analysis:** Programmatic YoY line-by-line comparative table with sorting and filtering across statements.
-8. **Vertical / Common-Size Analysis:** Proportional asset allocation (Base = Total Assets) and revenue conversion efficiency (Base = Net Revenue) with structural shift badges.
-9. **Empirical Findings & Insights:** 3 strategic pillar cards, 12 categorized financial ratios (Profitability, Liquidity, Solvency, Turnover), and Pakistan energy sector Circular Debt deep-dive (PKR 508.17B overdue; DSO 483.4 days; SECP IFRS 9 ECL deferral).
-10. **Conclusion & Authoritative References:** 5 executive findings, strategic strengths vs. structural risks, statutory citations, and full-width industrial landscape panorama.
+1. **Cover:** Consolidated FY2025–FY2026 headline figures (`PKR 449.19B` Net Revenue, `PKR 242.37B` PAT, `PKR 1,852.83B` Total Assets) and three-presenter outline.
+2. **Presenter 1 — Company Introduction (Single Slide):** Sovereign ownership (`74.97%` GoP at 30 June 2026; `85.02%` post-8 July 2026), business model & product mix, domestic E&P sector context (MEL Note 15.1, PPL, POL), and workforce (`9,864` employees, Note 42).
+3. **Presenter 1 — Consolidated Income Statement:** Full FY2025 vs FY2026 Statement of Profit or Loss (`PKR '000`, `PKR B`, and YoY %), distinguishing `Profit before income tax and final taxes` (`PKR 259.15B`) from `Profit before income tax` (`PKR 259.13B`).
+4. **Presenter 1 — Revenue, Expenses, PBT & Net Profit Comparison:** Earnings bridge chart and analysis of PBT (`-7.23%`) vs. PAT (`+42.65%`) driven by the **PKR 50.76 Billion Super Tax reversal** (Note 35.1).
+5. **Presenter 2 — Consolidated Balance Sheet & Total Assets:** Total Assets (`PKR 1,852.83B`), Total Equity (`82.01%` of assets), Total Liabilities (`17.99%` of assets; `PKR 0` bank borrowings), and Trade Debts (`PKR 594.85B`, with `PKR 508.17B` overdue per Note 21.1).
+6. **Presenter 2 — Retained Earnings & Cash Flow Summary:** Exact SOCIE Unappropriated Profit walk (`PKR 1,271.32B` → `PKR 1,441.24B`), distinguishing SOCIE declared dividends (`PKR 68.81B`) from Net Cash from Financing Activities (`PKR -70.02B`).
+7. **Presenter 3 — Horizontal Analysis:** Year-over-year monetary (`FY2026 − FY2025`) and percentage (`Change / FY2025 × 100`) movements across Income Statement and Balance Sheet, with zero-base items marked `Undefined (Base = 0)`.
+8. **Presenter 3 — Vertical / Common-Size Analysis:** Income Statement (`Base = Net Revenue`, `100.00%`) and Balance Sheet (`Base = Total Assets`, `100.00%`) with basis-point structural shifts.
+9. **Presenter 3 — Key Financial Ratios & YoY Comparisons:** Core profitability, solvency, liquidity, and efficiency ratios including `Ending Trade-Debt Days (DSO Proxy)` (`558.3 days` → `483.4 days`, using closing trade debts ÷ net revenue × 365).
+10. **Presenter 3 — Conclusion & Official References:** Executive findings, full-presentation PDF export, and audited Annual Report citations.
+11. **Thank You:** Minimal closing slide (`THANK YOU`, `Thank you for your time and attention.`, `Questions & Discussion`).
 
 ---
 

@@ -7,8 +7,8 @@ export default function Section11ThankYou() {
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-amber-light mb-4">
           OGDCL Financial Analysis (FY2025 – FY2026)
         </p>
-        <h2 className="font-cinzel text-5xl sm:text-6xl md:text-7xl font-black tracking-tight text-white">
-          Thank You
+        <h2 className="font-cinzel text-5xl sm:text-6xl md:text-7xl font-black tracking-tight text-white uppercase">
+          THANK YOU
         </h2>
         <p className="text-base sm:text-lg text-sage mt-4 max-w-md">
           Thank you for your time and attention.

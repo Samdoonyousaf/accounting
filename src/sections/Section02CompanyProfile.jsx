@@ -5,7 +5,7 @@ import SourceReference from '../components/SourceReference';
 import { Building2, Layers, Users, Award } from 'lucide-react';
 
 export default function Section02CompanyProfile() {
-  const { productRevenue, competitorBenchmark } = RAW_FINANCIAL_DATA;
+  const { productRevenue } = RAW_FINANCIAL_DATA;
 
   return (
     <section className="max-w-7xl mx-auto px-6 md:px-10 py-4 space-y-5">
